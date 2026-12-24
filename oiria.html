@@ -769,7 +769,7 @@ noscript .ns-body ul { margin: 0 0 8px; padding-left: 18px; }
           <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">storage</span><span class="st st-wip">wip</span></div><div class="ftile-title">microSD storage</div><div class="ftile-sum">FAT, NTFS list, ext4 inspect, query, HTTP get, eject and /sys go through fs_command.</div></summary><div class="ns-body"><p>exFAT mount, LittleFS, ext4 write and USB mass storage are still open.</p></div></details>
           <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">scripting</span><span class="st st-wip">wip</span></div><div class="ftile-title">Toplethos scripting</div><div class="ftile-sum">On-device scripting layer, a bytecode interpreter.</div></summary><div class="ns-body"><p>No JIT on the ESP32-S3. On-device compiling is incomplete.</p></div></details>
           <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">radio</span><span class="st st-wip">wip</span></div><div class="ftile-title">LoRa and yapSys</div><div class="ftile-sum">yapSys sends and receives.</div></summary><div class="ns-body"><p>LoRa send and receive run as wake listeners. The compose screen is still an empty stub, and the LoRa chip select pin is not known yet.</p></div></details>
-          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">boot</span><span class="st st-planned">planned</span></div><div class="ftile-title">Boot animation</div><div class="ftile-sum">Turn the boot logo animation into a vector MicroSVG animation on boot.</div></summary><div class="ns-body"><p>Today boot shows a static vector Trifractal splash for 1.5 s. <a href="https://github.com/trifractallabs/OIRIA_OS_espIDF/blob/main/assets/logo/storyboard.md">logo + boot storyboard</a></p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">boot</span><span class="st st-wip">wip</span></div><div class="ftile-title">Boot animation</div><div class="ftile-sum">Fade-only Variant B v2 vector boot animation is in boot_splash.c.</div></summary><div class="ns-body"><p>Procedural C vector tables in boot_logo_data.h, not yet built with ESP-IDF or run on the watch. <a href="https://github.com/trifractallabs/OIRIA_OS_espIDF/blob/main/assets/logo/storyboard.md">logo + boot storyboard</a></p></div></details>
           <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">usb</span><span class="st st-planned">planned</span></div><div class="ftile-title">USB host / device</div><div class="ftile-sum">Host, device, or charge-only is a software choice, and that firmware is later.</div></summary><div class="ns-body"><p>USB mass storage returns not-supported until its component is added.</p></div></details>
         </div>
       </noscript>
@@ -1293,26 +1293,26 @@ LoRa send and receive are wake listeners. \`yap_send\` queues, and the periodic 
     {
       id: 'boot-animation',
       title: 'Boot animation',
-      status: 'planned',
+      status: 'wip',
       tag: 'boot',
-      summary: 'Turn the boot logo animation into a vector MicroSVG animation on boot.',
-      details: 'Today boot shows a static vector Trifractal splash for 1.5 s.',
+      summary: 'Fade-only Variant B v2 vector boot animation is implemented in boot_splash.c.',
+      details: 'Procedural C vector tables, not runtime MicroSVG yet. Not built with ESP-IDF or run on the watch.',
       link: 'https://github.com/trifractallabs/OIRIA_OS_espIDF/blob/main/assets/logo/storyboard.md',
       media: './assets/logo/oiria-boot-v3-fade.gif',
       content: `
 ## Today
 
-Boot shows a splash drawn from vector paths: "trifractal labs", the Trifractal logo in a 128 x 128 box, and a version line. It holds for 1500 ms, then the boot log draws over it.
+\`os_code/core/com/boot_splash.c\` now draws the finalized OIRIA OS Variant B v2 lockup with the v3 fade-only sequence from procedural C vector tables (\`boot_logo_data.h\`), blended in RGB565.
 
-## Planned
-
-Turn the on-boot logo animation (see the \`assets/logo\` folder) into a vector MicroSVG animation on boot.
+- Single-layer band alpha compositing keeps the icy-white rails and \`I R I A\` letters uniform during crossfades and fade-out.
+- Host-tested across all 143 frames, **not yet built with ESP-IDF or run on the watch**.
+- Runtime MicroSVG parsing is not linked yet, so the logo is compiled as C vector data rather than loaded as an SVG file.
 
 ## The preview
 
 The GIF above is a dev preview, 640x260. On the watch the sequence is driven in code, not played as a GIF.
 
-- 33.33 fps, 30 ms per frame. 143 frames, 4.29 s, then it loops.
+- 33.33 fps, 30 ms per frame. 143 frames, 4.29 s (one-shot on boot).
 - No scaling, growing, popping or bounce. Reveals are linear alpha only.
 - Phases: the Trifractal logo fades in and holds, slides left into the O slot, the rails wipe out from the O, I R I A fade in left to right, V# and OS fade in, hold, fade out, black gap.
 `
