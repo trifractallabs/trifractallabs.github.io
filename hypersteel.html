@@ -384,12 +384,12 @@ h1 {
   var OBJS = [
     // left edge
     { x: 0.070, y: 0.17, k: 'cube',  s: 23, c: 'p' },
-    { x: 0.062, y: 0.50, k: 'tetra', s: 24, c: 'r' },
+    { x: 0.115, y: 0.50, k: 'logo', s: 0, c: 'logo' },
     { x: 0.072, y: 0.83, k: 'octa',  s: 22, c: 'i' },
     // right edge
     { x: 0.930, y: 0.17, k: 'octa',  s: 22, c: 'r' },
-    { x: 0.938, y: 0.50, k: 'cube',  s: 23, c: 'i' },
-    { x: 0.928, y: 0.83, k: 'tetra', s: 24, c: 'p' }
+    { x: 0.885, y: 0.335, k: 'cube',  s: 16, c: 'i' },
+    { x: 0.925, y: 0.785, k: 'sword', s: 0, c: 'sword' }
   ];
   OBJS.forEach(function (o, i) {
     o.ph = i * 1.37;
@@ -409,11 +409,13 @@ h1 {
     return [x, y, z];
   }
 
+  var overlay = false; // true: draw straight into the dithered output pixels
   function putPix(x, y, z, r, g, b) {
     if (x < 0 || y < 0 || x >= W || y >= H) return;
     var i = y * W + x;
     if (z >= zb[i]) return;
     zb[i] = z;
+    if (overlay) { var q = i * 4, d = img.data; d[q] = r; d[q + 1] = g; d[q + 2] = b; return; }
     buf[i * 3] = r; buf[i * 3 + 1] = g; buf[i * 3 + 2] = b;
   }
 
@@ -534,6 +536,212 @@ h1 {
     }
   }
 
+
+  // ---------- Trifractal Labs logo (exact geometry of the official red/purple SVG, inlined) ----------
+  var LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1000\" height=\"1000\" viewBox=\"0 0 1000 1000\"> <circle id=\"inset\" cx=\"500\" cy=\"500\" r=\"311.00\" fill=\"none\" stroke=\"#e01b24\" stroke-width=\"12\"/> <path d=\"M 500.00,482.00 L 547.51,314.99 L 500.00,190.00 L 438.70,373.03 Z\" fill=\"none\" stroke=\"#7a00e6\" stroke-width=\"22.00\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/> <path d=\"M 500.00,296.95 L 504.10,297.15 L 508.16,297.75 L 512.15,298.75 L 516.02,300.14 L 519.73,301.89 L 523.25,304.00 L 526.55,306.45 L 529.59,309.21 L 532.35,312.25 L 534.80,315.55 L 536.91,319.07 L 538.66,322.78 L 540.05,326.65 L 541.05,330.64 L 541.65,334.70 L 541.85,338.80 L 541.65,342.90 L 541.05,346.96 L 540.05,350.95 L 538.66,354.82 L 536.91,358.53 L 534.80,362.05 L 532.35,365.35 L 529.59,368.39 L 526.55,371.15 L 523.25,373.60 L 519.73,375.71 L 516.02,377.46 L 512.15,378.85 L 508.16,379.85 L 504.10,380.45 L 500.00,380.65 L 495.90,380.45 L 491.84,379.85 L 487.85,378.85 L 483.98,377.46 L 480.27,375.71 L 476.75,373.60 L 473.45,371.15 L 470.41,368.39 L 467.65,365.35 L 465.20,362.05 L 463.09,358.53 L 461.34,354.82 L 459.95,350.95 L 458.95,346.96 L 458.35,342.90 L 458.15,338.80 L 458.35,334.70 L 458.95,330.64 L 459.95,326.65 L 461.34,322.78 L 463.09,319.07 L 465.20,315.55 L 467.65,312.25 L 470.41,309.21 L 473.45,306.45 L 476.75,304.00 L 480.27,301.89 L 483.98,300.14 L 487.85,298.75 L 491.84,297.75 L 495.90,297.15 Z\" fill=\"#e01b24\"/> <path d=\"M 462.34,338.80 L 468.32,338.51 L 473.79,337.70 L 478.74,336.37 L 483.18,334.53 L 487.09,332.17 L 490.49,329.29 L 493.37,325.89 L 495.73,321.98 L 497.57,317.54 L 498.90,312.59 L 499.71,307.12 L 500.00,301.13 L 500.29,307.12 L 501.10,312.59 L 502.43,317.54 L 504.27,321.98 L 506.63,325.89 L 509.51,329.29 L 512.91,332.17 L 516.82,334.53 L 521.26,336.37 L 526.21,337.70 L 531.68,338.51 L 537.66,338.80 L 531.68,339.09 L 526.21,339.90 L 521.26,341.23 L 516.82,343.07 L 512.91,345.43 L 509.51,348.31 L 506.63,351.71 L 504.27,355.62 L 502.43,360.06 L 501.10,365.01 L 500.29,370.48 L 500.00,376.46 L 499.71,370.48 L 498.90,365.01 L 497.57,360.06 L 495.73,355.62 L 493.37,351.71 L 490.49,348.31 L 487.09,345.43 L 483.18,343.07 L 478.74,341.23 L 473.79,339.90 L 468.32,339.09 Z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"3.35\" stroke-linejoin=\"round\"/> <path d=\"M 515.59,509.00 L 636.47,633.65 L 768.47,655.00 L 640.61,510.40 Z\" fill=\"none\" stroke=\"#7a00e6\" stroke-width=\"22.00\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/> <path d=\"M 675.85,601.52 L 673.62,604.98 L 671.07,608.19 L 668.21,611.14 L 665.08,613.80 L 661.70,616.14 L 658.11,618.13 L 654.34,619.77 L 650.43,621.02 L 646.42,621.89 L 642.34,622.36 L 638.23,622.43 L 634.14,622.09 L 630.10,621.36 L 626.15,620.23 L 622.33,618.72 L 618.68,616.84 L 615.23,614.62 L 612.01,612.06 L 609.06,609.21 L 606.40,606.08 L 604.06,602.70 L 602.07,599.11 L 600.44,595.34 L 599.18,591.43 L 598.31,587.42 L 597.84,583.34 L 597.78,579.23 L 598.11,575.14 L 598.85,571.10 L 599.97,567.15 L 601.48,563.33 L 603.36,559.67 L 605.59,556.22 L 608.14,553.01 L 610.99,550.06 L 614.13,547.40 L 617.50,545.06 L 621.09,543.07 L 624.86,541.43 L 628.77,540.18 L 632.79,539.31 L 636.87,538.84 L 640.97,538.77 L 645.07,539.11 L 649.11,539.84 L 653.06,540.97 L 656.88,542.48 L 660.53,544.36 L 663.98,546.58 L 667.20,549.14 L 670.15,551.99 L 672.81,555.12 L 675.14,558.50 L 677.14,562.09 L 678.77,565.86 L 680.03,569.77 L 680.89,573.78 L 681.36,577.86 L 681.43,581.97 L 681.10,586.06 L 680.36,590.10 L 679.23,594.05 L 677.72,597.87 Z\" fill=\"#e01b24\"/> <path d=\"M 658.44,547.98 L 655.69,553.31 L 653.66,558.45 L 652.33,563.40 L 651.71,568.16 L 651.80,572.74 L 652.60,577.12 L 654.10,581.31 L 656.31,585.31 L 659.23,589.13 L 662.85,592.75 L 667.18,596.19 L 672.22,599.43 L 666.89,596.69 L 661.75,594.66 L 656.80,593.33 L 652.04,592.71 L 647.47,592.80 L 643.08,593.59 L 638.89,595.10 L 634.89,597.31 L 631.07,600.22 L 627.45,603.85 L 624.02,608.18 L 620.77,613.22 L 623.51,607.89 L 625.55,602.75 L 626.87,597.80 L 627.49,593.04 L 627.41,588.46 L 626.61,584.08 L 625.11,579.89 L 622.90,575.89 L 619.98,572.07 L 616.36,568.45 L 612.02,565.01 L 606.98,561.77 L 612.31,564.51 L 617.46,566.54 L 622.41,567.87 L 627.17,568.49 L 631.74,568.40 L 636.12,567.61 L 640.31,566.10 L 644.32,563.89 L 648.13,560.98 L 651.76,557.35 L 655.19,553.02 Z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"3.35\" stroke-linejoin=\"round\"/> <path d=\"M 484.41,509.00 L 316.03,551.36 L 231.53,655.00 L 420.69,616.58 Z\" fill=\"none\" stroke=\"#7a00e6\" stroke-width=\"22.00\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/> <path d=\"M 324.15,601.52 L 322.28,597.87 L 320.77,594.05 L 319.64,590.10 L 318.90,586.06 L 318.57,581.97 L 318.64,577.86 L 319.11,573.78 L 319.97,569.77 L 321.23,565.86 L 322.86,562.09 L 324.86,558.50 L 327.19,555.12 L 329.85,551.99 L 332.80,549.14 L 336.02,546.58 L 339.47,544.36 L 343.12,542.48 L 346.94,540.97 L 350.89,539.84 L 354.93,539.11 L 359.03,538.77 L 363.13,538.84 L 367.21,539.31 L 371.23,540.18 L 375.14,541.43 L 378.91,543.07 L 382.50,545.06 L 385.87,547.40 L 389.01,550.06 L 391.86,553.01 L 394.41,556.22 L 396.64,559.67 L 398.52,563.33 L 400.03,567.15 L 401.15,571.10 L 401.89,575.14 L 402.22,579.23 L 402.16,583.34 L 401.69,587.42 L 400.82,591.43 L 399.56,595.34 L 397.93,599.11 L 395.94,602.70 L 393.60,606.08 L 390.94,609.21 L 387.99,612.06 L 384.77,614.62 L 381.32,616.84 L 377.67,618.72 L 373.85,620.23 L 369.90,621.36 L 365.86,622.09 L 361.77,622.43 L 357.66,622.36 L 353.58,621.89 L 349.57,621.02 L 345.66,619.77 L 341.89,618.13 L 338.30,616.14 L 334.92,613.80 L 331.79,611.14 L 328.93,608.19 L 326.38,604.98 Z\" fill=\"#e01b24\"/> <path d=\"M 379.23,613.22 L 375.98,608.18 L 372.55,603.85 L 368.93,600.22 L 365.11,597.31 L 361.11,595.10 L 356.92,593.59 L 352.53,592.80 L 347.96,592.71 L 343.20,593.33 L 338.25,594.66 L 333.11,596.69 L 327.78,599.43 L 332.82,596.19 L 337.15,592.75 L 340.77,589.13 L 343.69,585.31 L 345.90,581.31 L 347.40,577.12 L 348.20,572.74 L 348.29,568.16 L 347.67,563.40 L 346.34,558.45 L 344.31,553.31 L 341.56,547.98 L 344.81,553.02 L 348.24,557.35 L 351.87,560.98 L 355.68,563.89 L 359.69,566.10 L 363.88,567.61 L 368.26,568.40 L 372.83,568.49 L 377.59,567.87 L 382.54,566.54 L 387.69,564.51 L 393.02,561.77 L 387.98,565.01 L 383.64,568.45 L 380.02,572.07 L 377.10,575.89 L 374.89,579.89 L 373.39,584.08 L 372.59,588.46 L 372.51,593.04 L 373.13,597.80 L 374.45,602.75 L 376.49,607.89 Z\" fill=\"#000000\" stroke=\"#000000\" stroke-width=\"3.35\" stroke-linejoin=\"round\"/> <circle cx=\"500\" cy=\"500\" r=\"331.00\" fill=\"none\" stroke=\"#7a00e6\" stroke-width=\"20\"/> </svg>";
+  var logoCv = document.createElement('canvas'), logoCtx = logoCv.getContext('2d', { willReadFrequently: true });
+  var logoMask = null, logoMaskSize = 0;
+  function buildLogoMask(size) {
+    var doc = new DOMParser().parseFromString(LOGO_SVG, 'image/svg+xml');
+    logoCv.width = size; logoCv.height = size;
+    logoCtx.setTransform(1, 0, 0, 1, 0, 0);
+    logoCtx.clearRect(0, 0, size, size);
+    var k = size / 1000;
+    logoCtx.scale(k, k);
+    logoCtx.lineJoin = 'round'; logoCtx.lineCap = 'round';
+    var els = doc.documentElement.children;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], stroke = el.getAttribute('stroke'), fill = el.getAttribute('fill');
+      var sw = parseFloat(el.getAttribute('stroke-width') || '1');
+      if (el.tagName === 'circle') {
+        logoCtx.beginPath();
+        logoCtx.arc(+el.getAttribute('cx'), +el.getAttribute('cy'), +el.getAttribute('r'), 0, Math.PI * 2);
+        if (fill && fill !== 'none') { logoCtx.fillStyle = fill; logoCtx.fill(); }
+        if (stroke && stroke !== 'none') { logoCtx.strokeStyle = stroke; logoCtx.lineWidth = sw; logoCtx.stroke(); }
+      } else if (el.tagName === 'path') {
+        var pth = new Path2D(el.getAttribute('d'));
+        if (fill && fill !== 'none') { logoCtx.fillStyle = fill; logoCtx.fill(pth); }
+        if (stroke && stroke !== 'none') { logoCtx.strokeStyle = stroke; logoCtx.lineWidth = sw; logoCtx.stroke(pth); }
+      }
+    }
+    var d = logoCtx.getImageData(0, 0, size, size).data;
+    var m = new Uint8Array(size * size); // 0 empty, 1 purple, 2 red, 3 black (pupils)
+    for (var j = 0; j < size * size; j++) {
+      var a = d[j * 4 + 3];
+      if (a < 110) continue;
+      var r = d[j * 4], g = d[j * 4 + 1], b = d[j * 4 + 2];
+      if (r < 40 && g < 40 && b < 40) m[j] = 3;
+      else if (r > b) m[j] = 2;
+      else m[j] = 1;
+    }
+    // crisp icy rim: empty pixels touching the outer purple ring
+    var rim = new Uint8Array(size * size);
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      var q = y * size + x;
+      if (m[q]) continue;
+      var dx = x - size / 2, dy = y - size / 2;
+      if (Math.hypot(dx, dy) < size * 0.31) continue; // only outside the ring
+      var hit = false;
+      for (var oy = -1; oy <= 1 && !hit; oy++) for (var ox = -1; ox <= 1; ox++) {
+        var nx = x + ox, ny = y + oy;
+        if (nx < 0 || ny < 0 || nx >= size || ny >= size) continue;
+        if (m[ny * size + nx] === 1) { hit = true; break; }
+      }
+      if (hit) rim[q] = 1;
+    }
+    logoMask = { m: m, rim: rim }; logoMaskSize = size;
+  }
+
+  function drawLogo(o, t) {
+    var mob = W < 200;
+    var diam = mob ? 40 : Math.round(Math.min(92, Math.max(60, W * 0.205))); // low-res px, full SVG box
+    var size = diam;
+    if (logoMaskSize !== size) buildLogoMask(size);
+    var cx = o.x * W, cy = o.y * H;
+    if (mob) { cx = o.x * 0.55 * W; cy = o.y * H; }
+    cy += Math.sin(t * 0.5) * 1.2;
+    var ang = 0.16 * Math.sin(t * 0.35); // gentle slow wobble
+    var ca = Math.cos(ang), sa = Math.sin(ang);
+    var half = size / 2;
+    var ext = Math.ceil(half * 1.45);
+    var m = logoMask.m, rim = logoMask.rim;
+    for (var y = Math.floor(cy - ext); y <= Math.ceil(cy + ext); y++) {
+      for (var x = Math.floor(cx - ext); x <= Math.ceil(cx + ext); x++) {
+        if (x < 0 || y < 0 || x >= W || y >= H) continue;
+        // inverse-rotate into logo space
+        var px = x + 0.5 - cx, py = y + 0.5 - cy;
+        var lx = Math.floor(px * ca + py * sa + half), ly = Math.floor(-px * sa + py * ca + half);
+        if (lx < 0 || ly < 0 || lx >= size || ly >= size) continue;
+        var q = ly * size + lx, v = m[q];
+        var i = y * W + x, q4 = i * 4, dd = img.data;
+        if (v === 1) { dd[q4] = PU[0]; dd[q4 + 1] = PU[1]; dd[q4 + 2] = PU[2]; }
+        else if (v === 2) { dd[q4] = RD[0]; dd[q4 + 1] = RD[1]; dd[q4 + 2] = RD[2]; }
+        else if (v === 3) { dd[q4] = K[0]; dd[q4 + 1] = K[1]; dd[q4 + 2] = K[2]; }
+        else if (rim[q]) { dd[q4] = IC[0]; dd[q4 + 1] = IC[1]; dd[q4 + 2] = IC[2]; }
+        if (v || rim[q]) zb[i] = -1e6;
+      }
+    }
+  }
+
+  // ---------- wireframe katana (curved, single-edged) ----------
+  var SWORD = (function () {
+    var V = [], E = [];
+    function v(x, y, z) { V.push([x, y, z]); return V.length - 1; }
+    function e(a, b, c) { E.push([a, b, c]); }
+    // centerline curve: x offset grows quadratically toward the tip (sori), slight handle curve the other way
+    function curve(y) {
+      if (y >= -0.7) { var s = (y + 0.7) / 6.3; return 1.85 * s * s; }
+      var s2 = (-0.7 - y) / 2.9; return -0.22 * s2 * s2;
+    }
+    // blade stations from habaki (base) to yokote (start of kissaki)
+    var N = 9, yb = -0.55, yy = 4.75;
+    var rings = [];
+    for (var i = 0; i <= N; i++) {
+      var t = i / N, y = yb + (yy - yb) * t;
+      var w = 0.62 - 0.12 * t;           // spine-to-edge width
+      var cx = curve(y);
+      var xs = cx - w * 0.42, xe = cx + w * 0.58, xg = cx + w * 0.12; // spine, edge, shinogi
+      var th = 0.10 - 0.03 * t;
+      rings.push({
+        S1: v(xs, y, th * 0.8), S2: v(xs, y, -th * 0.8),   // mune (spine) corners
+        G1: v(xg, y, th), G2: v(xg, y, -th),               // shinogi ridges
+        H: v(xe, y, 0)                                     // ha (cutting edge)
+      });
+    }
+    // kissaki: angled tip, edge sweeps up to the point
+    var yt = 5.55, ct = curve(5.2);
+    var tipE = v(ct + 0.30, yt, 0);            // tip point on edge side
+    var tipS = v(ct - 0.20, yt - 0.18, 0);     // spine end at tip
+    var last = rings[N];
+    for (var j = 0; j < rings.length - 1; j++) {
+      var a = rings[j], b = rings[j + 1];
+      e(a.S1, b.S1, 'p');
+      e(a.G1, b.G1, 'r'); e(a.G2, b.G2, 'r');
+      e(a.H, b.H, 'i');
+    }
+    // cross-section ties at a few stations (keeps it readable, not tangled)
+    [0, 4, N].forEach(function (k) {
+      var r = rings[k];
+      e(r.S1, r.S2, 'p');
+      e(r.S1, r.G1, 'p'); e(r.S2, r.G2, 'p');
+      e(r.G1, r.H, 'i'); e(r.G2, r.H, 'i');
+    });
+    // kissaki edges
+    e(last.H, tipE, 'i'); e(last.G1, tipE, 'i'); e(last.G2, tipE, 'i');
+    e(last.S1, tipS, 'p'); e(last.S2, tipS, 'p');
+    e(tipS, tipE, 'i');
+    e(last.S1, last.G1, 'r'); e(last.S2, last.G2, 'r'); // yokote line accent
+    // habaki (blade collar) at base
+    var hb0 = -0.55, hb1 = -0.78, hc = curve(-0.66);
+    var hab = [];
+    [[hb0, 0.30], [hb1, 0.28]].forEach(function (s) {
+      hab.push([v(hc - 0.26, s[0], s[1] * 0.55), v(hc + 0.32, s[0], s[1] * 0.55), v(hc + 0.32, s[0], -s[1] * 0.55), v(hc - 0.26, s[0], -s[1] * 0.55)]);
+    });
+    for (var q = 0; q < 4; q++) {
+      e(hab[0][q], hab[0][(q + 1) % 4], 'r'); e(hab[1][q], hab[1][(q + 1) % 4], 'r'); e(hab[0][q], hab[1][q], 'r');
+    }
+    // tsuba: small octagonal guard, flat disc perpendicular to the blade
+    var tg = curve(-0.9), ty0 = -0.82, ty1 = -0.98;
+    var oct = [[-0.40, 0], [-0.28, 0.17], [0.28, 0.17], [0.42, 0], [0.28, -0.17], [-0.28, -0.17]];
+    var tA = [], tB = [];
+    oct.forEach(function (p) { tA.push(v(tg + p[0], ty0, p[1])); tB.push(v(tg + p[0], ty1, p[1])); });
+    for (var o2 = 0; o2 < oct.length; o2++) {
+      var n3 = (o2 + 1) % oct.length;
+      e(tA[o2], tA[n3], 'i'); e(tB[o2], tB[n3], 'p'); e(tA[o2], tB[o2], 'r');
+    }
+    // tsuka: long slightly curved handle with wrap ticks
+    var hy0 = -1.02, hy1 = -3.30, M = 8;
+    var hr = [];
+    for (var m = 0; m <= M; m++) {
+      var yh = hy0 + (hy1 - hy0) * m / M, ch = curve(yh);
+      hr.push([v(ch - 0.17, yh, 0.11), v(ch + 0.17, yh, 0.11), v(ch + 0.17, yh, -0.11), v(ch - 0.17, yh, -0.11)]);
+    }
+    for (var m2 = 0; m2 < M; m2++) {
+      var p0 = hr[m2], p1 = hr[m2 + 1];
+      e(p0[0], p1[0], 'i'); e(p0[1], p1[1], 'i'); e(p0[2], p1[2], 'p'); e(p0[3], p1[3], 'p');
+      // diamond wrap ticks
+      e(p0[0], p1[1], m2 % 2 ? 'r' : 'p'); e(p0[1], p1[0], m2 % 2 ? 'p' : 'r');
+    }
+    e(hr[0][0], hr[0][1], 'i'); e(hr[0][1], hr[0][2], 'i'); e(hr[0][2], hr[0][3], 'p'); e(hr[0][3], hr[0][0], 'p');
+    // kashira end cap
+    var kc = curve(-3.5), ky = -3.56;
+    var k1 = [v(kc - 0.20, -3.32, 0.13), v(kc + 0.20, -3.32, 0.13), v(kc + 0.20, -3.32, -0.13), v(kc - 0.20, -3.32, -0.13)];
+    var k2 = [v(kc - 0.17, ky, 0.11), v(kc + 0.17, ky, 0.11), v(kc + 0.17, ky, -0.11), v(kc - 0.17, ky, -0.11)];
+    for (var k = 0; k < 4; k++) {
+      var nk = (k + 1) % 4;
+      e(k1[k], k1[nk], 'i'); e(k2[k], k2[nk], k < 2 ? 'i' : 'p'); e(k1[k], k2[k], 'r');
+    }
+    return { V: V, E: E };
+  })();
+
+  function drawSword(o, t) {
+    var mob = W < 200;
+    var cx = o.x * W, cy = o.y * H + Math.sin(t * 0.55 + 1.0) * 1.5;
+    if (mob) cx = (1 - (1 - o.x) * 0.55) * W;
+    var size = mob ? 7.5 : Math.min(15.5, Math.max(10, W * 0.0355)); // low-res px per model unit
+    var tilt = -0.40; // ~23 degrees diagonal
+    var spin = 0.45 + 0.35 * Math.sin(t * 0.45); // gentle roll that keeps the blade face readable
+    var ct = Math.cos(tilt), stl = Math.sin(tilt);
+    var P = SWORD.V.map(function (p) {
+      var r = rot([p[0], p[1], p[2]], 0, spin, 0);
+      // slight forward pitch so depth reads
+      r = rot(r, 0.22, 0, 0);
+      var persp = 6 / (6 + r[2] * 0.35);
+      var sx = r[0] * size * persp, sy = -r[1] * size * persp;
+      return [cx + sx * ct - sy * stl, cy + sx * stl + sy * ct, r[2]];
+    });
+    var COL = { i: IC, r: RD, p: PU };
+    // back/depth edges first, then accents, then icy primary edges on top
+    ['p', 'r', 'i'].forEach(function (c) {
+      for (var k = 0; k < SWORD.E.length; k++) {
+        var ed = SWORD.E[k];
+        if (ed[2] !== c) continue;
+        var a = P[ed[0]], b = P[ed[1]];
+        line([a[0], a[1], -1e5], [b[0], b[1], -1e5], COL[c]);
+      }
+    });
+  }
+
   function dither() {
     var d = img.data;
     for (var y = 0; y < H; y++) {
@@ -559,8 +767,19 @@ h1 {
   function frame(t) {
     background(t);
     // painter: far objects first isn't needed thanks to z-buffer
-    for (var i = 0; i < OBJS.length; i++) drawObj(OBJS[i], t);
+    for (var i = 0; i < OBJS.length; i++) {
+      if (OBJS[i].k === 'logo' || OBJS[i].k === 'sword') continue;
+      drawObj(OBJS[i], t);
+    }
     dither();
+    overlay = true;
+    // logo + sword drawn after dithering so their fine details stay crisp palette pixels
+    for (var j = 0; j < OBJS.length; j++) {
+      if (OBJS[j].k === 'logo') drawLogo(OBJS[j], t);
+      if (OBJS[j].k === 'sword') drawSword(OBJS[j], t);
+    }
+    overlay = false;
+    ctx.putImageData(img, 0, 0);
   }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
