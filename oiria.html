@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="OIRIA OS: ESP32-S3 smartwatch firmware by trifractal_labs.">
+<meta name="theme-color" content="#08080c">
+<title>OIRIA OS // trifractal_labs</title>
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Theme variables. script.js (shared with index.html) sets
+   --accent-1/2, --text-color, --bg-color and their -rgb forms
+   from localStorage key "trifractal_labs_theme_v1", so a theme
+   picked on the homepage carries over to this page.
+   ============================================================ */
+:root {
+  --accent-1: #7a00e6;
+  --accent-2: #e01b24;
+  --text-color: #eef4ff;
+  --bg-color: #08080c;
+  --accent-1-rgb: 122, 0, 230;
+  --accent-2-rgb: 224, 27, 36;
+  --text-rgb: 238, 244, 255;
+  --panel-opacity: 0.95;
+
+  --purple: var(--accent-1);
+  --red: var(--accent-2);
+  --ice: var(--text-color);
+  --black: var(--bg-color);
+  --purple-soft: color-mix(in srgb, var(--accent-1) 55%, var(--text-color));
+  --red-soft: color-mix(in srgb, var(--accent-2) 62%, var(--text-color));
+  --ice-dim: rgba(var(--text-rgb), 0.62);
+  --display: 'Orbitron', 'Rajdhani', 'Arial Black', sans-serif;
+  --body: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --chamfer: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+* { box-sizing: border-box; }
+html { background: var(--black); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(var(--accent-1-rgb), 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(var(--accent-1-rgb), 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--black);
+  color: var(--ice);
+  font-family: var(--body);
+  font-size: 18px;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 56px;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* ---------- panel ---------- */
+.panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
+  background: rgba(8, 8, 12, var(--panel-opacity));
+  background: color-mix(in srgb, var(--bg-color) calc(var(--panel-opacity) * 100%), transparent);
+  border: 1px solid var(--purple);
+  box-shadow: 8px 8px 0 0 var(--red);
+}
+.panel-inner {
+  position: relative;
+  clip-path: var(--chamfer);
+  background: inherit;
+}
+.panel-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(var(--accent-1-rgb), 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(var(--accent-1-rgb), 0.06) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.panel-inner::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 22px; height: 22px;
+  background: linear-gradient(45deg, transparent calc(50% - 1px), var(--red) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  pointer-events: none;
+}
+.corner { position: absolute; width: 12px; height: 12px; pointer-events: none; z-index: 3; }
+.corner.tl { top: 0; left: 0; border-top: 3px solid var(--red); border-left: 3px solid var(--red); }
+.corner.bl { bottom: 0; left: 0; border-bottom: 3px solid var(--ice); border-left: 3px solid var(--ice); }
+.corner.br { bottom: 0; right: 0; border-bottom: 3px solid var(--red); border-right: 3px solid var(--red); }
+.inner { position: relative; z-index: 1; padding: 0 32px 16px; }
+
+/* ---------- chrome ---------- */
+.chrome, .foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ice-dim);
+}
+.chrome {
+  margin: 0 -32px 26px;
+  padding: 7px 32px;
+  border-bottom: 1px solid var(--purple);
+  background: rgba(var(--accent-1-rgb), 0.14);
+}
+.chrome .brand { color: var(--ice); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.chrome .brand b { color: var(--red-soft); font-weight: 600; }
+.chrome .brand span { color: var(--ice-dim); font-weight: 400; }
+.chrome a.back { color: var(--ice-dim); text-decoration: none; white-space: nowrap; transition: color 0.15s linear; }
+.chrome a:hover, .chrome a:focus-visible { color: var(--ice); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.hero-logo img { display: block; width: 100%; height: auto; }
+.hero-logo .kicker {
+  margin: 14px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ice-dim);
+}
+.hero-logo .kicker b { color: var(--red-soft); font-weight: 600; }
+
+.boot { margin: 0; }
+.boot-frame {
+  position: relative;
+  border: 1px solid rgba(var(--text-rgb), 0.3);
+  background: #000;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  aspect-ratio: 640 / 260;
+}
+.boot-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.25s linear;
+}
+.boot-frame .still { opacity: 0; padding: 6% 8%; }
+.boot-frame.show-still .still { opacity: 1; }
+.boot-frame.show-still .anim { opacity: 0; }
+.boot-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ice-dim);
+}
+.boot-cap > span:first-child { white-space: nowrap; }
+.boot-cap .dev { color: var(--purple-soft); }
+.seg { display: inline-flex; border: 1px solid rgba(var(--accent-1-rgb), 0.7); }
+.seg button {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  background: transparent;
+  color: var(--ice-dim);
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.15s linear, color 0.15s linear;
+}
+.seg button + button { border-left: 1px solid rgba(var(--accent-1-rgb), 0.7); }
+.seg button[aria-pressed="true"] { background: rgba(var(--accent-1-rgb), 0.35); color: var(--ice); }
+.seg button:hover { color: var(--ice); }
+
+/* ---------- sections ---------- */
+.section { margin: 0 0 26px; }
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+.section-title .num { color: var(--red-soft); }
+.section-title .sep { color: var(--purple-soft); }
+.section-title::after { content: ''; flex: 1 1 0; height: 1px; background: var(--purple); }
+.section-text {
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid rgba(var(--accent-1-rgb), 0.8);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(var(--text-rgb), 0.92);
+}
+.section-text + .section-text { margin-top: 10px; }
+.k { color: var(--ice); font-weight: 700; }
+code { font-family: var(--mono); font-size: 0.82em; color: var(--purple-soft); }
+
+/* square status tags: // done, // wip, // planned, // experimental */
+.st {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+  white-space: nowrap;
+  vertical-align: 2px;
+}
+.st::before { content: '// '; }
+.st-done    { border-color: rgba(var(--text-rgb), 0.55); color: var(--ice); background: rgba(var(--text-rgb), 0.08); }
+.st-wip     { border-color: var(--purple); color: var(--purple-soft); background: rgba(var(--accent-1-rgb), 0.16); }
+.st-planned { border-color: var(--red); color: var(--red-soft); background: rgba(var(--accent-2-rgb), 0.14); }
+.section-text .st { margin-left: 6px; }
+
+/* ---------- 02 feature tiles ---------- */
+.tiles-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 12px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ice-dim);
+}
+.filter { display: inline-flex; border: 1px solid rgba(var(--accent-1-rgb), 0.7); }
+.filter button {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  background: transparent;
+  color: var(--ice-dim);
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.15s linear, color 0.15s linear;
+}
+.filter button + button { border-left: 1px solid rgba(var(--accent-1-rgb), 0.7); }
+.filter button[aria-pressed="true"] { background: rgba(var(--accent-1-rgb), 0.35); color: var(--ice); }
+.filter button:hover { color: var(--ice); }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-left: 14px;
+}
+.ftile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 12px 14px 12px;
+  color: var(--ice);
+  text-decoration: none;
+  background: rgba(var(--accent-1-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-1-rgb), 0.55);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: background-color 0.15s linear, border-color 0.15s linear;
+}
+.ftile::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 12px; height: 12px;
+  background: linear-gradient(45deg, transparent calc(50% - 1px), rgba(var(--accent-1-rgb), 0.8) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  pointer-events: none;
+}
+a.ftile { cursor: pointer; }
+a.ftile:hover, a.ftile:focus-visible { background: rgba(var(--accent-1-rgb), 0.16); border-color: var(--red); }
+.ftile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ftile-cat {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ice-dim);
+}
+.ftile-media { display: block; margin: 0 0 10px; border: 1px solid rgba(var(--text-rgb), 0.18); background: #000; }
+.ftile-media img { display: block; width: 100%; height: auto; }
+.ftile-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  color: var(--ice);
+}
+.ftile-sum { margin-top: 6px; font-size: 16.5px; font-weight: 500; line-height: 1.3; color: rgba(var(--text-rgb), 0.88); }
+.ftile-det { margin-top: 6px; font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--ice-dim); }
+.ftile-link {
+  margin-top: auto;
+  padding-top: 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--purple-soft);
+}
+a.ftile:hover .ftile-link { color: var(--red-soft); }
+.ftile[hidden] { display: none; }
+
+/* ---------- 03 specs ---------- */
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 0 0 0 14px;
+  border-top: 1px solid rgba(var(--accent-1-rgb), 0.45);
+}
+.spec {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(var(--accent-1-rgb), 0.3);
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+.spec dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ice-dim); padding-top: 3px; }
+.spec dd { margin: 0; color: rgba(var(--text-rgb), 0.92); font-weight: 500; }
+.spec dd small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ice-dim); letter-spacing: 0.04em; }
+
+/* ---------- 04 links ---------- */
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-left: 14px;
+}
+.btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 12px 8px;
+  border: 1px solid rgba(var(--text-rgb), 0.3);
+  background:
+    repeating-linear-gradient(135deg, rgba(var(--text-rgb), 0.05) 0 1px, transparent 1px 6px),
+    rgba(8, 8, 12, 0.6);
+  font-family: var(--mono);
+  color: var(--ice);
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: border-color 0.15s linear, background-color 0.15s linear;
+}
+.btn:hover, .btn:focus-visible { border-color: var(--red); background-color: rgba(var(--accent-1-rgb), 0.14); }
+.btn .lbl { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.btn .sub { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple-soft); }
+
+/* ---------- footer ---------- */
+.foot {
+  margin: 8px -32px 0;
+  padding: 8px 32px 0;
+  border-top: 1px solid var(--purple);
+  text-transform: none;
+  letter-spacing: 0.06em;
+}
+.foot .note { color: rgba(var(--text-rgb), 0.72); }
+.foot .credit { color: var(--purple-soft); text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; }
+
+/* ---------- [theme] button + panel (same ids as index.html) ---------- */
+#themeToggle {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 20;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  padding: 6px 8px;
+  background: rgba(8, 8, 12, 0.9);
+  color: var(--text-color);
+  border: 1px solid var(--accent-1);
+  border-radius: 0;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.15s linear, border-color 0.15s linear;
+}
+#themeToggle:hover, #themeToggle[aria-expanded="true"] { opacity: 1; border-color: var(--accent-2); }
+#configPanel[hidden] { display: none; }
+#configPanel {
+  position: fixed;
+  bottom: 46px;
+  right: 12px;
+  width: 280px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  background: var(--bg-color);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--accent-1);
+  box-shadow: 5px 5px 0 0 var(--accent-2);
+  z-index: 20;
+  color: var(--text-color);
+  font-size: 15px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid rgba(var(--accent-1-rgb), 0.5);
+  padding-bottom: 6px;
+}
+.preset-row, .panel-actions { display: flex; gap: 8px; }
+#configPanel input[type="text"], #configPanel button {
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--text-color);
+  border: 1px solid var(--accent-1);
+  padding: 6px 10px;
+  border-radius: 0;
+  font-family: inherit;
+}
+#configPanel input[type="text"] { width: 100%; box-sizing: border-box; }
+#configPanel button { cursor: pointer; }
+#configPanel .preset { flex: 1; }
+#configPanel .preset.active { border-color: var(--accent-2); }
+#configPanel button:hover { border-color: var(--accent-2); }
+#applyConfig { background: var(--accent-1); color: var(--text-color); font-weight: bold; flex: 1; }
+#applyConfig:hover { background: var(--accent-2); }
+#configPanel #closeConfig { padding: 2px 6px; font-size: 12px; font-family: var(--mono); }
+#configPanel label { font-size: 12px; font-family: var(--mono); letter-spacing: 0.08em; }
+input[type="range"] { accent-color: var(--accent-1); width: 100%; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr; gap: 22px; }
+  .hero-logo { max-width: 520px; }
+}
+@media (max-width: 600px) {
+  body { padding: 18px 10px 56px; font-size: 17px; }
+  .panel { box-shadow: 5px 5px 0 0 var(--red); }
+  .inner { padding: 0 16px 14px; }
+  .chrome { margin: 0 -16px 20px; padding: 7px 16px; font-size: 10px; letter-spacing: 0.06em; }
+  .section-text { font-size: 17.5px; padding-left: 11px; }
+  .feature-grid { grid-template-columns: 1fr; margin-left: 0; gap: 12px; }
+  .tiles-bar { margin-left: 0; }
+  .specs { grid-template-columns: 1fr; margin-left: 0; }
+  .spec { grid-template-columns: 104px minmax(0, 1fr); }
+  .links { grid-template-columns: 1fr; padding-left: 0; gap: 8px; }
+  .btn { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .boot-cap { flex-wrap: wrap; }
+  .foot { margin: 14px -16px 0; padding: 9px 16px 0; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---------- v2: tile affordance ---------- */
+.seg button { white-space: nowrap; }
+.ftile { cursor: pointer; }
+.ftile:hover, .ftile:focus-visible { background: rgba(var(--accent-1-rgb), 0.16); border-color: var(--red); }
+.ftile-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+}
+.ftile-link { color: var(--ice-dim); }
+.ftile-expand { margin-left: auto; color: var(--purple-soft); white-space: nowrap; transition: color 0.15s linear; }
+.ftile:hover .ftile-expand, .ftile:focus-visible .ftile-expand { color: var(--red-soft); }
+
+/* ---------- v2: expanded tile sub-page ---------- */
+html.tv-locked, html.tv-locked body { overflow: hidden; }
+#tile-view {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s linear;
+}
+#tile-view.open { opacity: 1; pointer-events: auto; }
+#tile-view[hidden] { display: none; }
+.tv-scrim { position: absolute; inset: 0; background: rgba(8, 8, 12, 0.82); }
+.tv-panel {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  max-height: calc(100vh - 56px);
+  max-height: calc(100svh - 56px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-color);
+  border: 1px solid var(--purple);
+  box-shadow: 8px 8px 0 0 var(--red);
+}
+.tv-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  clip-path: var(--chamfer);
+  background: inherit;
+}
+.tv-inner::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 22px; height: 22px;
+  background: linear-gradient(45deg, transparent calc(50% - 1px), var(--red) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  pointer-events: none;
+}
+.tv-head {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 28px;
+  border-bottom: 1px solid var(--purple);
+  background: rgba(var(--accent-1-rgb), 0.14);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ice-dim);
+}
+.tv-close {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  background: transparent;
+  color: var(--ice);
+  border: 1px solid rgba(var(--text-rgb), 0.35);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s linear, color 0.15s linear;
+}
+.tv-close:hover, .tv-close:focus-visible { border-color: var(--red); }
+.tv-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 28px 24px;
+  scrollbar-color: var(--purple) transparent;
+}
+.tv-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.tv-cat { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ice-dim); }
+.tv-title {
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(20px, 3.2vw, 28px);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--ice);
+  text-shadow: 2px 2px 0 var(--purple);
+}
+.tv-media { margin: 0 0 16px; border: 1px solid rgba(var(--text-rgb), 0.25); background: #000; }
+.tv-media img { display: block; width: 100%; height: auto; }
+.tv-lead {
+  margin: 0 0 6px;
+  padding: 0 0 0 14px;
+  border-left: 2px solid rgba(var(--accent-1-rgb), 0.8);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(var(--text-rgb), 0.95);
+}
+.tv-sub { margin: 0 0 6px 16px; font-size: 16px; line-height: 1.35; color: var(--ice-dim); }
+
+/* formatted content from tile.content */
+.md { font-size: 17.5px; font-weight: 500; line-height: 1.45; color: rgba(var(--text-rgb), 0.9); }
+.md h3 {
+  margin: 20px 0 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ice);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.md h3::before { content: '//'; color: var(--red-soft); font-family: var(--mono); font-weight: 400; }
+.md h3::after { content: ''; flex: 1 1 0; height: 1px; background: rgba(var(--accent-1-rgb), 0.7); }
+.md h4 {
+  margin: 16px 0 6px;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--purple-soft);
+}
+.md p { margin: 0 0 10px; }
+.md ul { margin: 0 0 10px; padding-left: 0; list-style: none; }
+.md li { position: relative; padding-left: 18px; margin: 0 0 4px; }
+.md li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 6px; height: 6px; background: var(--red); }
+.md code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  color: var(--purple-soft);
+  background: rgba(var(--accent-1-rgb), 0.12);
+  padding: 0 4px;
+}
+.md pre {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(var(--accent-1-rgb), 0.55);
+  border-left: 3px solid var(--purple);
+}
+.md pre code { display: block; padding: 0; background: none; color: var(--ice); font-size: 13px; line-height: 1.5; white-space: pre; }
+.md pre[data-lang]::before {
+  content: attr(data-lang);
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ice-dim);
+}
+.md strong { color: var(--ice); font-weight: 700; }
+.md a { color: var(--ice); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.md a:hover { color: var(--red-soft); }
+.tv-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(var(--accent-1-rgb), 0.45); }
+.tv-actions .btn { min-width: 220px; max-width: 100%; }
+.tv-actions .btn .sub { overflow-wrap: anywhere; }
+
+/* no-JS fallback */
+noscript details.ftile { cursor: default; }
+noscript details.ftile summary { cursor: pointer; list-style: none; }
+noscript details.ftile summary::-webkit-details-marker { display: none; }
+noscript .ns-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(var(--accent-1-rgb), 0.45); font-size: 15.5px; line-height: 1.4; color: rgba(var(--text-rgb), 0.88); }
+noscript .ns-body p { margin: 0 0 8px; }
+noscript .ns-body ul { margin: 0 0 8px; padding-left: 18px; }
+
+@media (max-width: 600px) {
+  #tile-view { padding: 14px 10px; align-items: flex-start; }
+  .tv-panel { max-height: calc(100vh - 28px); max-height: calc(100svh - 28px); box-shadow: 5px 5px 0 0 var(--red); }
+  .tv-head { padding: 7px 16px; font-size: 10px; letter-spacing: 0.08em; }
+  .tv-scroll { padding: 16px 16px 18px; }
+  .tv-lead { font-size: 17.5px; padding-left: 11px; }
+  .tv-sub { margin-left: 13px; }
+  .md { font-size: 16.5px; }
+  .tv-actions .btn { width: 100%; min-width: 0; }
+}
+</style>
+</head>
+<body>
+
+<main class="panel">
+  <div class="panel-inner">
+  <span class="corner tl"></span><span class="corner bl"></span><span class="corner br"></span>
+  <div class="inner">
+
+    <div class="chrome">
+      <a class="brand" href="./index.html" aria-label="trifractal_labs home">trifractal<b>_</b>labs <span>// oiria_os</span></a>
+      <a class="back" href="./index.html">&larr; index</a>
+    </div>
+
+    <header class="hero">
+      <div class="hero-logo">
+        <img src="./assets/logo/oiria-logo-b-v2.svg" alt="OIRIA OS logo" width="792" height="254">
+        <p class="kicker">esp32-s3 smartwatch firmware <b>//</b> experimental</p>
+      </div>
+
+      <figure class="boot">
+        <div class="boot-frame" id="bootFrame">
+          <img class="anim" id="bootAnim" src="./assets/logo/oiria-boot-v3-fade.gif" alt="OIRIA OS boot animation preview" width="640" height="260">
+          <img class="still" id="bootStill" src="./assets/logo/oiria-logo-b-v2.svg" alt="" aria-hidden="true">
+        </div>
+        <figcaption class="boot-cap">
+          <span id="bootLabel">boot preview // 33.33 fps <span class="dev">// dev preview</span></span>
+          <span class="seg" role="group" aria-label="boot preview mode">
+            <button type="button" data-mode="anim" aria-pressed="true">boot loop</button>
+            <button type="button" data-mode="still" aria-pressed="false">logo</button>
+          </span>
+        </figcaption>
+      </figure>
+    </header>
+
+    <section class="section" id="overview">
+      <h2 class="section-title"><span class="num">01</span> <span class="sep">//</span> Overview</h2>
+      <p class="section-text"><span class="k">OIRIA OS</span> is smartwatch firmware for the ESP32-S3, built on ESP-IDF and FreeRTOS. It is meant to be a normal smartwatch and a controller for whatever hardware it is connected to. <span class="st st-wip">experimental</span></p>
+      <p class="section-text">The goal is a small cyberdeck-like watch instead of a second, worse phone on your wrist. A lot of it is written, and a lot of it has not been run on the watch yet.</p>
+    </section>
+
+    <section class="section" id="features">
+      <h2 class="section-title"><span class="num">02</span> <span class="sep">//</span> Features</h2>
+      <div class="tiles-bar">
+        <div class="filter" role="group" aria-label="filter tiles by status">
+          <button type="button" data-filter="all" aria-pressed="true">all</button>
+          <button type="button" data-filter="done" aria-pressed="false">// done</button>
+          <button type="button" data-filter="wip" aria-pressed="false">// wip</button>
+          <button type="button" data-filter="planned" aria-pressed="false">// planned</button>
+        </div>
+        <span id="tileCount"></span>
+      </div>
+
+      <!-- Tiles are rendered here from FEATURE_TILES (bottom of this file). -->
+      <div class="feature-grid" id="feature-grid"></div>
+
+      <!-- No-JS fallback: shown only when JavaScript is off. Each tile is a <details> that expands in place. Keep it in sync by hand if you care about no-JS visitors. -->
+      <noscript>
+        <div class="feature-grid">
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">apps</span><span class="st st-done">done</span></div><div class="ftile-title">Menu</div><div class="ftile-sum">Boot opens the menu. Its rows come from the scan of /sdcard/apps plus any firmware app that registered.</div></summary><div class="ns-body"><p>Enter calls open_app. Not-found and a failed start leave the menu up and draw the line for two seconds. The old launcher is deprecated and not compiled. Not run on the chip from this tree.</p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">power</span><span class="st st-done">done</span></div><div class="ftile-title">Sleep, hibernate, wake listeners</div><div class="ftile-sum">Idle sleep after 5 minutes on the menu. Hibernate saves app pools to the card.</div></summary><div class="ns-body"><p>Hibernate is a deep sleep, not a RAM image. Wake listeners cover LoRa, notifications, buzzer, heart rate and shake. Not run on the watch from this tree.</p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">radio</span><span class="st st-done">done</span></div><div class="ftile-title">BLE peripheral</div><div class="ftile-sum">Service 0x0A10, write 0x0A11, notify 0x0A12. Command replies go out on the notify.</div></summary><div class="ns-body"><p>NimBLE if that stack is on, Bluedroid otherwise. The watch does not dial the name in bluetooth_autoconnect. Not run on the chip from this tree.</p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">display</span><span class="st st-wip">wip</span></div><div class="ftile-title">Display and window compositor</div><div class="ftile-sum">WindowManager draws windows to a double-buffered framebuffer and pushes dirty rows to the panel.</div></summary><div class="ns-body"><p>45 fps cap. ST7789V2 panel, SPI 40 MHz by default. The first hardware run of the rewritten driver has not happened.</p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">input</span><span class="st st-wip">wip</span></div><div class="ftile-title">Input handler</div><div class="ftile-sum">Buttons and encoder knobs so far.</div></summary><div class="ns-body"><p>One packed event, one queue, routed to the focused app. Keyboard, mouse, touch and phone-as-input are not in the path yet.</p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">apps</span><span class="st st-wip">wip</span></div><div class="ftile-title">App loader (.orp packages)</div><div class="ftile-sum">Loads .orp packages from /sdcard/apps.</div></summary><div class="ns-body"><p>Checks hardware bits and component versions, then relocates the image. Not run on the chip from this tree.</p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">storage</span><span class="st st-wip">wip</span></div><div class="ftile-title">microSD storage</div><div class="ftile-sum">FAT, NTFS list, ext4 inspect, query, HTTP get, eject and /sys go through fs_command.</div></summary><div class="ns-body"><p>exFAT mount, LittleFS, ext4 write and USB mass storage are still open.</p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">scripting</span><span class="st st-wip">wip</span></div><div class="ftile-title">Toplethos scripting</div><div class="ftile-sum">On-device scripting layer, a bytecode interpreter.</div></summary><div class="ns-body"><p>No JIT on the ESP32-S3. On-device compiling is incomplete.</p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">radio</span><span class="st st-wip">wip</span></div><div class="ftile-title">LoRa and yapSys</div><div class="ftile-sum">yapSys sends and receives.</div></summary><div class="ns-body"><p>LoRa send and receive run as wake listeners. The compose screen is still an empty stub, and the LoRa chip select pin is not known yet.</p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">boot</span><span class="st st-planned">planned</span></div><div class="ftile-title">Boot animation</div><div class="ftile-sum">Turn the boot logo animation into a vector MicroSVG animation on boot.</div></summary><div class="ns-body"><p>Today boot shows a static vector Trifractal splash for 1.5 s. <a href="https://github.com/trifractallabs/OIRIA_OS_espIDF/blob/main/assets/logo/storyboard.md">logo + boot storyboard</a></p></div></details>
+          <details class="ftile"><summary><div class="ftile-top"><span class="ftile-cat">usb</span><span class="st st-planned">planned</span></div><div class="ftile-title">USB host / device</div><div class="ftile-sum">Host, device, or charge-only is a software choice, and that firmware is later.</div></summary><div class="ns-body"><p>USB mass storage returns not-supported until its component is added.</p></div></details>
+        </div>
+      </noscript>
+    </section>
+
+    <section class="section" id="specs">
+      <h2 class="section-title"><span class="num">03</span> <span class="sep">//</span> Specs</h2>
+      <dl class="specs">
+        <div class="spec"><dt>chip</dt><dd>ESP32-S3</dd></div>
+        <div class="spec"><dt>framework</dt><dd>ESP-IDF 5.5.x, FreeRTOS underneath</dd></div>
+        <div class="spec"><dt>display</dt><dd>ST7789V2, 240&times;280 (GRAM 240&times;320)</dd></div>
+        <div class="spec"><dt>framebuffer</dt><dd>double-buffered, dirty rows only, 45 fps cap</dd></div>
+        <div class="spec"><dt>panel spi</dt><dd>40 MHz default, 80 MHz with the overclock flag</dd></div>
+        <div class="spec"><dt>input</dt><dd>buttons and encoder knobs</dd></div>
+        <div class="spec"><dt>radios</dt><dd>BLE peripheral (NimBLE), Wi-Fi, LoRa (SX1262)</dd></div>
+        <div class="spec"><dt>storage</dt><dd>microSD</dd></div>
+        <div class="spec"><dt>scripting</dt><dd>Toplethos, bytecode interpreter</dd></div>
+        <div class="spec"><dt>app packages</dt><dd><code>.orp</code></dd></div>
+        <div class="spec"><dt>hardware run</dt><dd>display rewrite not yet run on hardware</dd></div>
+        <div class="spec"><dt>status</dt><dd>experimental</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="links">
+      <h2 class="section-title"><span class="num">04</span> <span class="sep">//</span> Links</h2>
+      <div class="links">
+        <a class="btn" href="https://github.com/trifractallabs/OIRIA_OS_espIDF" target="_blank" rel="noopener"><span class="lbl">source // github</span><span class="sub">trifractallabs/oiria_os_espidf</span></a>
+        <a class="btn" href="https://github.com/trifractallabs/OIRIA_OS_espIDF/blob/main/assets/logo/storyboard.md" target="_blank" rel="noopener"><span class="lbl">logo + boot storyboard</span><span class="sub">assets/logo/storyboard.md</span></a>
+        <a class="btn" href="./index.html"><span class="lbl">&larr; index</span><span class="sub">trifractal_labs home</span></a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span class="note">experimental firmware. specs come from the repo docs.</span>
+      <span class="credit">trifractal_labs</span>
+    </footer>
+
+  </div>
+  </div>
+</main>
+
+<!-- Expanded tile sub-page. Filled by JS from FEATURE_TILES. The page behind stays in the DOM. -->
+<div id="tile-view" hidden aria-hidden="true">
+  <div class="tv-scrim" data-close></div>
+  <div class="tv-panel" role="dialog" aria-modal="true" aria-labelledby="tv-title">
+    <span class="corner tl"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="tv-inner">
+      <div class="tv-head">
+        <span id="tv-crumb">oiria_os // feature</span>
+        <button type="button" class="tv-close" data-close>[x // close]</button>
+      </div>
+      <div class="tv-scroll" id="tv-scroll" tabindex="-1">
+        <div class="tv-meta">
+          <span class="tv-cat" id="tv-cat"></span>
+          <span class="st" id="tv-status"></span>
+        </div>
+        <h2 class="tv-title" id="tv-title"></h2>
+        <figure class="tv-media" id="tv-media" hidden><img id="tv-img" alt=""></figure>
+        <p class="tv-lead" id="tv-lead"></p>
+        <p class="tv-sub" id="tv-sub"></p>
+        <div class="md" id="tv-content"></div>
+        <div class="tv-actions" id="tv-actions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="themeToggle" type="button" aria-expanded="false" aria-controls="configPanel">[theme]</button>
+
+<div id="configPanel" hidden>
+  <div class="panel-head">
+    <span>theme</span>
+    <button id="closeConfig" type="button" aria-label="close theme panel">[x]</button>
+  </div>
+
+  <label>Presets:</label>
+  <div class="preset-row">
+    <button type="button" class="preset" data-preset="trifractal">trifractal</button>
+    <button type="button" class="preset" data-preset="alternate">alternate</button>
+  </div>
+
+  <label for="colorInput">Colors:</label>
+  <input type="text" id="colorInput" value="#7a00e6,#e01b24,#eef4ff,#08080c" />
+
+  <label for="opacityInput">Panel Opacity:</label>
+  <input type="range" id="opacityInput" min="0" max="1" step="0.02" value="0.95" />
+
+  <div class="panel-actions">
+    <button id="applyConfig" type="button">Apply</button>
+    <button id="resetConfig" type="button">Reset</button>
+  </div>
+</div>
+
+<!--
+  Theme code: the theme-panel part of index.html's script.js, copied here.
+  Same localStorage key "trifractal_labs_theme_v1" and same presets, so a theme
+  picked on the homepage carries over. script.js itself is not loaded because it
+  only applies the saved theme when the homepage blob <canvas> exists, and on a
+  page without that canvas Apply/Reset throw before saving.
+-->
+<script>
+(function () {
+  'use strict';
+  const PRESETS = {
+    trifractal: ['#7a00e6', '#e01b24', '#eef4ff', '#08080c'],
+    classic: ['#ff0000', '#ffcc00', '#ffffff', '#141414']
+  };
+  const DEFAULT_OPACITY = '0.95';
+  const STORE_KEY = 'trifractal_labs_theme_v1';
+
+  const colorInput = document.getElementById('colorInput');
+  const opacityInput = document.getElementById('opacityInput');
+  const panel = document.getElementById('configPanel');
+  const toggle = document.getElementById('themeToggle');
+
+  function parseHex(c) {
+    let h = String(c).trim().replace(/^#/, '');
+    if (/^[0-9a-f]{3}$/i.test(h)) h = h.split('').map(x => x + x).join('');
+    if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
+  function readColors() {
+    const parts = (colorInput ? colorInput.value : '').split(',').map(c => c.trim()).filter(Boolean);
+    const out = PRESETS.trifractal.slice();
+    for (let i = 0; i < 4; i++) if (parts[i] && parseHex(parts[i])) out[i] = parts[i];
+    return out;
+  }
+
+  function applyTheme(save) {
+    const cols = readColors();
+    const rgb = cols.map(parseHex);
+    const root = document.documentElement.style;
+    root.setProperty('--accent-1', cols[0]);
+    root.setProperty('--accent-2', cols[1]);
+    root.setProperty('--text-color', cols[2]);
+    root.setProperty('--bg-color', cols[3]);
+    root.setProperty('--accent-1-rgb', rgb[0].join(', '));
+    root.setProperty('--accent-2-rgb', rgb[1].join(', '));
+    root.setProperty('--text-rgb', rgb[2].join(', '));
+    applyPanelOpacity();
+    if (colorInput) colorInput.value = cols.join(',');
+    document.querySelectorAll('.preset').forEach(btn => {
+      const p = PRESETS[btn.dataset.preset];
+      btn.classList.toggle('active', !!p && p.join(',') === cols.join(','));
+    });
+    if (save) {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ colors: cols.join(','), opacity: opacityInput ? opacityInput.value : DEFAULT_OPACITY }));
+      } catch (e) {}
+    }
+  }
+
+  function applyPanelOpacity() {
+    if (opacityInput) document.documentElement.style.setProperty('--panel-opacity', opacityInput.value);
+  }
+
+  function setPanelOpen(open) {
+    if (!panel || !toggle) return;
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved) {
+      if (saved.colors && colorInput) colorInput.value = saved.colors;
+      if (saved.opacity && opacityInput) opacityInput.value = saved.opacity;
+    }
+  } catch (e) {}
+
+  const applyBtn = document.getElementById('applyConfig');
+  if (applyBtn) applyBtn.addEventListener('click', () => applyTheme(true));
+  if (colorInput) colorInput.addEventListener('keydown', e => { if (e.key === 'Enter') applyTheme(true); });
+  if (opacityInput) opacityInput.addEventListener('input', () => applyTheme(true));
+
+  const resetBtn = document.getElementById('resetConfig');
+  if (resetBtn) resetBtn.addEventListener('click', () => {
+    if (colorInput) colorInput.value = PRESETS.trifractal.join(',');
+    if (opacityInput) opacityInput.value = DEFAULT_OPACITY;
+    applyTheme(true);
+  });
+
+  document.querySelectorAll('.preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.preset];
+      if (p && colorInput) colorInput.value = p.join(',');
+      applyTheme(true);
+    });
+  });
+
+  if (toggle) toggle.addEventListener('click', () => setPanelOpen(panel.hidden));
+  const closeBtn = document.getElementById('closeConfig');
+  if (closeBtn) closeBtn.addEventListener('click', () => { setPanelOpen(false); if (toggle) toggle.focus(); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') setPanelOpen(false); });
+  setPanelOpen(false);
+
+  applyTheme(false); // apply the saved theme on load
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================================================================
+     FEATURE TILES  ->  rendered into #feature-grid (section 02)
+     Clicking a tile opens its expanded sub-page (#tile-view) in place.
+     The address becomes oiria.html#<id>, so every tile has a direct link.
+
+     TO ADD A TILE: copy the template below, paste it anywhere in the
+     list (the order here is the order on the page), and fill it in.
+
+     {
+       id:      'unique-id',          // short, unique: element id AND the #hash link (oiria.html#unique-id)
+       title:   'Tile title',
+       status:  'wip',                // 'done' | 'wip' | 'planned'  (shown as // done etc.)
+       tag:     'display',            // small category label, top-left of the tile
+       summary: 'One or two lines.',  // main text on the tile and top of the sub-page
+       details: '',                   // optional second, dimmer line ('' = hidden)
+       link:    '',                   // optional: './page.html' or 'https://...' shown as a button INSIDE the sub-page
+       media:   '',                   // optional image path, e.g. './assets/logo/oiria-boot-v3-fade.gif'. '' = none
+       content:                       // optional longer writeup shown in the expanded sub-page
+`
+## Heading
+### Subheading
+
+A paragraph. Leave a blank line between paragraphs.
+
+- bullet item
+- another bullet with **bold** and `inline code`
+
+```c
+code block, kept exactly as written
+```
+
+Links: [label](https://example.com) or [label](./page.html)
+`
+     },
+
+     // ADD MORE TILES HERE
+     ================================================================ */
+  const FEATURE_TILES = [
+    {
+      id: 'menu',
+      title: 'Menu',
+      status: 'done',
+      tag: 'apps',
+      summary: 'Boot opens the menu. Its rows come from the scan of /sdcard/apps plus any firmware app that registered.',
+      details: 'A failed start stays on the menu. Not run on the chip from this tree.',
+      link: '',
+      media: '',
+      content: `
+## What it does
+
+Boot opens the menu. Its rows are \`list_registered_apps()\`, which is the scan of \`/sdcard/apps\` plus any firmware app that registered. There are no hardcoded names. The menu itself is not a row.
+
+- Enter calls \`open_app\`.
+- If the app is not found, or fails to start, the menu stays up and draws the line for two seconds.
+- The old launcher is deprecated and not compiled. It hardcoded names that are not in the build.
+
+## Why
+
+The old menu hardcoded names that are not in the build. A failed open has to come back to the menu, not reboot.
+
+## Status
+
+\`menu_app\` is in the build. Not run on the chip from this tree.
+`
+    },
+    {
+      id: 'sleep',
+      title: 'Sleep, hibernate, wake listeners',
+      status: 'done',
+      tag: 'power',
+      summary: 'Idle sleep after 5 minutes on the menu. Hibernate saves app pools to the card and reopens them after boot.',
+      details: 'Wake listeners cover LoRa, notifications, buzzer, heart rate and shake. Not run on the watch from this tree.',
+      link: '',
+      media: '',
+      content: `
+## Idle sleep
+
+The idle rule: the menu is showing (no focused app, or the app named menu), 5 minutes without touch or an encoder event, and no stay request.
+
+- \`wake_sleep_if_idle\` keeps VDDSDIO on and arms the timer, the ULP, GPIO and UART0.
+- It refuses if Wi-Fi or BLE is up.
+- \`light_sleep_enable\` stays off so the compositor is not slept mid-frame.
+- Light sleep pauses packages marked \`SLEEPABLE\` before sleep and resumes them after. Light sleep leaves apps in RAM.
+- Current is not measured.
+
+## Hibernate and shutdown
+
+Hibernate is a deep sleep, not a RAM image. \`/bootseq shutdown\` and \`/bootseq hibernate\` save pools to \`/sdcard/rpool/<app>_<n>.rpool\` and the names to NVS namespace \`appsleep\`.
+
+- Hibernate reopens those names after boot (dplbs).
+- Shutdown keeps the names and does not reopen them.
+- A periodic deep wake never restores and does not write the list.
+
+## Wake listeners
+
+\`wake_subscribe\` resumes an app and leaves it up. \`wake_listen\` runs a function and returns. \`wake_service_return\` sleeps afterward unless someone asked to stay.
+
+- LoRa send and receive.
+- Notifications: a stored note that asked to run during sleep fires here, and beeps if it asked.
+- Buzzer, through \`audio_tone\`. It does not block.
+- Heart rate: one sample on the periodic wake, skipped while a live session is running.
+- Shake: logs the motion sample and beeps if it is moving.
+- BLE heartbeat: no-op while BT is compiled out.
+- Charge beep: the listener is in, but the pin is \`GPIO_NUM_NC\`, so it logs once.
+
+Button, encoder, and an app the user opened stay on \`wake_subscribe\`.
+
+## Still open
+
+Fuel gauge, charge-status pins and battery sense are a board spin. Not run on the watch from this tree.
+`
+    },
+    {
+      id: 'ble',
+      title: 'BLE peripheral',
+      status: 'done',
+      tag: 'radio',
+      summary: 'Service 0x0A10, write 0x0A11, notify 0x0A12. Command replies go out on the UART and on the notify.',
+      details: 'NimBLE if that stack is on, Bluedroid otherwise. Not run on the chip from this tree.',
+      link: '',
+      media: '',
+      content: `
+## Link
+
+The watch is a BLE peripheral for the phone link.
+
+- Service \`0x0A10\`, write \`0x0A11\`, notify \`0x0A12\`.
+- \`remote_handle_line\` replies on the UART and, through \`ble_link_notify\`, on the notify.
+- Heartbeat, and the \`53 4C <sec>\` sleep window.
+- NimBLE if that stack is on, Bluedroid otherwise. The Bluedroid path uses the same service, sleep window and heartbeat.
+- The watch does not dial the name in \`bluetooth_autoconnect\`. The central role is off in \`sdkconfig.defaults\`.
+
+## Status
+
+Not run on the chip from this tree.
+`
+    },
+    {
+      id: 'display',
+      title: 'Display and window compositor',
+      status: 'wip',
+      tag: 'display',
+      summary: 'WindowManager draws windows to a double-buffered framebuffer and pushes dirty rows to the ST7789V2 panel.',
+      details: '45 fps cap. The first hardware run of the rewritten driver has not happened.',
+      link: '',
+      media: '',
+      content: `
+## WindowManager
+
+\`WindowManager\` (\`os_code/core/window_env/MWenv\`) is the display compositor. It owns the window list, z-order and the frame, draws windows to the framebuffer and pushes dirty rows to the panel.
+
+- Apps build a \`Window\` and hand it to the manager. The manager borrows it; it does not own the content.
+- Dirty flags over full redraws.
+- Double-buffered framebuffer, 45 fps cap.
+- Style and widgets live in \`window_env/ui\`.
+- No app draws to the panel directly in the normal path. It dirties a window, and the compositor paints.
+
+## Framebuffer and panel
+
+The December 2026 rewrite split the old driver into a generic framebuffer layer (\`hardware/drivers/lcd/fb\`) and panel drivers (\`st7789v2\`, \`ssd1351\`, \`crt_rca_mono\`).
+
+- Two PSRAM buffers: a back buffer that any task may draw into, and a front buffer that holds what the panel shows.
+- Only dirty rows are sent. One CASET/RASET/RAMWR per dirty run, streamed through DMA staging buffers.
+- The panel is an ST7789V2, 240x280.
+- SPI clock is 40 MHz by default, in spec. An overclock flag asks for 80 MHz.
+
+## Still open
+
+- The first hardware run of the rewritten driver has not happened.
+- Hit-testing and the widget tree exist, but no shipping app uses that tree yet.
+- The toolbar and title bar still need confirming on the panel.
+- The DOM pack for a second chip exists; apply-to-LCD is not wired yet.
+`
+    },
+    {
+      id: 'input',
+      title: 'Input handler',
+      status: 'wip',
+      tag: 'input',
+      summary: 'Turns buttons and encoder knobs into packed input events on one queue, routed to the focused app.',
+      details: 'Keyboard, mouse, touch and phone-as-input are not in the path yet.',
+      link: '',
+      media: '',
+      content: `
+## How it works
+
+The input handler (\`os_code/middle_layer/input\`) turns hardware into \`InputEvent\`s and routes them.
+
+- One packed event, one queue (\`ProcInputQueTarget\`).
+- The input task produces; apps consume through \`receive_event_input\`.
+- A target enum decides where an event goes. There is no device-node tree.
+- Only the focused app gets input.
+
+## Still open
+
+Only buttons and encoder knobs so far. Keyboard, mouse, touch and phone-as-input are not in the path yet.
+`
+    },
+    {
+      id: 'loader',
+      title: 'App loader (.orp packages)',
+      status: 'wip',
+      tag: 'apps',
+      summary: 'Scans /sdcard/apps for .orp packages, checks hardware bits and component versions, then relocates the image.',
+      details: 'Not run on the chip from this tree.',
+      link: '',
+      media: '',
+      content: `
+## Packages
+
+An app package is one \`.orp\` file with no compression. It holds a header (capabilities, hardware bits, name, version), a Xtensa ELF, and optional assets.
+
+The loader scans \`/sdcard/apps\` for \`<name>.orp\`, \`<name>/<name>.orp\` or \`<name>/app.orp\`.
+
+- It checks hardware bits and component versions, then \`elf_loader\` relocates the image.
+- An undefined symbol that is not in \`oiria_syms.inc\` (or \`oiria_attach\`) is refused before relocate.
+- The scan admits packages and does not open them. \`app_load_orp\`, \`/app open\`, and a hibernate restore open them.
+- A package with no window gets a text window.
+- A capability the package did not set is refused.
+
+## Building a package
+
+\`\`\`
+desktop/orp_build.sh apps/hello/hello.c hello NEEDS_WINDOW
+\`\`\`
+
+This compiles one C file with the ESP32-S3 gcc and packs it. \`apps/hello/hello.c\` is the sample.
+
+## Status
+
+Not run on the chip from this tree.
+`
+    },
+    {
+      id: 'storage',
+      title: 'microSD storage',
+      status: 'wip',
+      tag: 'storage',
+      summary: 'FAT, NTFS list, ext4 inspect, query, HTTP get, eject and /sys go through fs_command.',
+      details: 'exFAT mount, LittleFS, ext4 write and USB mass storage are still open.',
+      link: '',
+      media: '',
+      content: `
+## In the tree
+
+- Probe, MBR/GPT walk, FAT mount, reformat, ext4 inspection and the state machines.
+- FAT, NTFS list, ext4 inspect, query, HTTP get, eject and \`/sys\` already go through \`fs_command\`.
+- ext4 read, directory list and journal-dirty check work from raw sectors. ext4 stays read-only analysis for now.
+
+## Still open
+
+- **exFAT.** Detection works, mount does not. It needs \`FF_FS_EXFAT\` turned on in the ESP-IDF tree.
+- **LittleFS.** Mount and format calls are written; they no-op until the component is added.
+- **ext4 write.** Needs the lwext4 library in the tree and pointed at the block layer.
+- **USB mass storage.** Block ops return not-supported until the component is added.
+- Confirm a real SDXC card (>32 GB) enumerates and reports capacity.
+`
+    },
+    {
+      id: 'toplethos',
+      title: 'Toplethos scripting',
+      status: 'wip',
+      tag: 'scripting',
+      summary: 'On-device scripting layer for behavior that does not belong in C++. Bytecode interpreter, no JIT.',
+      details: 'On-device compiling is incomplete.',
+      link: '',
+      media: '',
+      content: `
+## What it is
+
+Toplethos (\`os_code/core/rs_vm\`) is the on-device scripting layer. It is a C++/Rust-like language with several features inspired by Lisp.
+
+- Bytecode interpreter (\`rsvm_compile\` + \`rsvm_run\`). No JIT on the ESP32-S3.
+- The VM asks the host through function pointers; the host is not a kernel.
+- The VM never touches a Window. It asks the host, and the host decides what that means.
+- The watch only handles a small subset. The desktop AOT and the full language tree live elsewhere.
+
+## Why not something else
+
+bash is too simple. lua is slow and big. java is too huge and does not allow manual memory access.
+
+## Still open
+
+Interpreted code has full support for a RISC-like 32-bit subset. Compiling on device is incomplete.
+`
+    },
+    {
+      id: 'lora',
+      title: 'LoRa and yapSys',
+      status: 'wip',
+      tag: 'radio',
+      summary: 'yapSys sends and receives. LoRa send and receive run as wake listeners.',
+      details: 'The compose screen is still an empty stub. The LoRa chip select pin is not known yet.',
+      link: '',
+      media: '',
+      content: `
+## yapSys
+
+yapSys is the messaging layer. Messages are written in .md style text and can go out over different links.
+
+- Send and receive live in \`yap_backend\`. An app picks the output and calls \`yap_send\`.
+- LoRa and an HTTP POST are the links that move bytes. CC1101 is refused.
+- \`yap_poll\` delivers a LoRa frame to \`yap_on_recv\`.
+- \`yap_sort_routes\` ranks the services that can carry a payload, fastest first.
+
+## LoRa on wake
+
+LoRa send and receive are wake listeners. \`yap_send\` queues, and the periodic listener arms one piece and does not spin.
+
+## Still open
+
+- The compose screen is still an empty stub.
+- LoRa shares the microSD SPI. The \`LORA_CS\`, \`LORA_RST\`, \`LORA_BUSY\` and \`LORA_DIO1\` numbers in \`wiring.h\` are the panel pins. The real chip select is not known yet, and \`DIO1\` is not a wake source until then.
+`
+    },
+    {
+      id: 'boot-animation',
+      title: 'Boot animation',
+      status: 'planned',
+      tag: 'boot',
+      summary: 'Turn the boot logo animation into a vector MicroSVG animation on boot.',
+      details: 'Today boot shows a static vector Trifractal splash for 1.5 s.',
+      link: 'https://github.com/trifractallabs/OIRIA_OS_espIDF/blob/main/assets/logo/storyboard.md',
+      media: './assets/logo/oiria-boot-v3-fade.gif',
+      content: `
+## Today
+
+Boot shows a splash drawn from vector paths: "trifractal labs", the Trifractal logo in a 128 x 128 box, and a version line. It holds for 1500 ms, then the boot log draws over it.
+
+## Planned
+
+Turn the on-boot logo animation (see the \`assets/logo\` folder) into a vector MicroSVG animation on boot.
+
+## The preview
+
+The GIF above is a dev preview, 640x260. On the watch the sequence is driven in code, not played as a GIF.
+
+- 33.33 fps, 30 ms per frame. 143 frames, 4.29 s, then it loops.
+- No scaling, growing, popping or bounce. Reveals are linear alpha only.
+- Phases: the Trifractal logo fades in and holds, slides left into the O slot, the rails wipe out from the O, I R I A fade in left to right, V# and OS fade in, hold, fade out, black gap.
+`
+    },
+    {
+      id: 'usb',
+      title: 'USB host / device',
+      status: 'planned',
+      tag: 'usb',
+      summary: 'The USB-C connector can already be host or device. Choosing host, device or charge-only in software is later.',
+      details: 'USB mass storage returns not-supported until its component is added.',
+      link: '',
+      media: '',
+      content: `
+## Now
+
+The USB-C connector can already be host or device.
+
+## Later
+
+- Host, device, or charge-only is a software choice, and that firmware is later.
+- USB host MSC block ops are compiled. They return not-supported until the USB host MSC component is added and a stick is attached.
+- Device-mode MSC (showing the card to a PC) is a separate path and needs the TinyUSB MSC config turned on.
+- USB mass storage is listed as not required to leave experimental.
+`
+    }
+
+    // ADD MORE TILES HERE
+  ];
+
+  const STATUS_LABEL = { done: 'done', wip: 'wip', planned: 'planned' };
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ================================================================
+     Tiny markdown formatter for tile.content. HTML is escaped first,
+     so text can never inject markup. Supports:
+       ## heading   ### subheading   blank-line paragraphs
+       - bullets    ``` fenced code blocks
+       `inline code`   **bold**   [label](url)   (https://, http://, ./ or / only)
+     ================================================================ */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function safeUrl(u) {
+    u = u.trim();
+    return /^(https?:\/\/|\.\/|\/(?!\/)|#)/i.test(u) ? u : null;
+  }
+
+  function inline(s) {
+    const codes = [];
+    s = s.replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, label, url) => {
+      const href = safeUrl(url.replace(/&amp;/g, '&'));
+      if (!href) return label;
+      const ext = /^https?:\/\//i.test(href) ? ' target="_blank" rel="noopener"' : '';
+      return '<a href="' + escapeHtml(href) + '"' + ext + '>' + label + '</a>';
+    });
+    return s.replace(/\u0000(\d+)\u0000/g, (m, i) => '<code>' + codes[+i] + '</code>');
+  }
+
+  function renderMarkdown(src) {
+    const lines = escapeHtml(String(src || '').replace(/\r/g, '')).split('\n');
+    const out = [];
+    let para = [], list = [], code = null, lang = '';
+    const flushPara = () => { if (para.length) { out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; } };
+    const flushList = () => { if (list.length) { out.push('<ul>' + list.map(li => '<li>' + inline(li) + '</li>').join('') + '</ul>'); list = []; } };
+    for (const raw of lines) {
+      const line = raw.replace(/\s+$/, '');
+      if (code) {
+        if (/^\s*```/.test(line)) {
+          out.push('<pre' + (lang ? ' data-lang="' + lang + '"' : '') + '><code>' + code.join('\n') + '</code></pre>');
+          code = null;
+        } else code.push(raw);
+        continue;
+      }
+      const fence = line.match(/^\s*```\s*([\w+-]*)/);
+      if (fence) { flushPara(); flushList(); code = []; lang = fence[1] || ''; continue; }
+      if (!line.trim()) { flushPara(); flushList(); continue; }
+      let m;
+      if ((m = line.match(/^###\s+(.*)/))) { flushPara(); flushList(); out.push('<h4>' + inline(m[1]) + '</h4>'); continue; }
+      if ((m = line.match(/^##\s+(.*)/))) { flushPara(); flushList(); out.push('<h3>' + inline(m[1]) + '</h3>'); continue; }
+      if ((m = line.match(/^\s*[-*]\s+(.*)/))) { flushPara(); list.push(m[1]); continue; }
+      flushList();
+      para.push(line.trim());
+    }
+    if (code) out.push('<pre><code>' + code.join('\n') + '</code></pre>');
+    flushPara(); flushList();
+    return out.join('\n');
+  }
+
+  /* ---------------- tiles ---------------- */
+  function renderTiles() {
+    const grid = document.getElementById('feature-grid');
+    if (!grid) return;
+    FEATURE_TILES.forEach(t => {
+      const status = STATUS_LABEL[t.status] ? t.status : 'wip';
+      // always a button: a tile with a link still opens its sub-page first
+      const node = el('div', 'ftile');
+      node.id = 'tile-' + t.id;
+      node.dataset.status = status;
+      node.dataset.tile = t.id;
+      node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0');
+      node.setAttribute('aria-haspopup', 'dialog');
+      node.setAttribute('aria-label', t.title + ', open details');
+      const top = el('div', 'ftile-top');
+      top.appendChild(el('span', 'ftile-cat', t.tag || ''));
+      top.appendChild(el('span', 'st st-' + status, status));
+      node.appendChild(top);
+      if (t.media) {
+        const m = el('div', 'ftile-media');
+        const img = el('img');
+        img.src = t.media; img.alt = ''; img.loading = 'lazy';
+        m.appendChild(img);
+        node.appendChild(m);
+      }
+      node.appendChild(el('div', 'ftile-title', t.title));
+      if (t.summary) node.appendChild(el('div', 'ftile-sum', t.summary));
+      if (t.details) node.appendChild(el('div', 'ftile-det', t.details));
+      const foot = el('div', 'ftile-foot');
+      if (t.link) foot.appendChild(el('span', 'ftile-link', /^https?:\/\//i.test(t.link) ? 'has link' : ''));
+      foot.appendChild(el('span', 'ftile-expand', '[expand +]'));
+      node.appendChild(foot);
+      node.addEventListener('click', () => openTile(t.id, true));
+      node.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTile(t.id, true); }
+      });
+      grid.appendChild(node);
+    });
+    updateCount('all');
+  }
+
+  function updateCount(filter) {
+    const c = document.getElementById('tileCount');
+    if (!c) return;
+    const shown = FEATURE_TILES.filter(t => filter === 'all' || t.status === filter).length;
+    c.textContent = shown + ' / ' + FEATURE_TILES.length + ' tiles';
+  }
+
+  function setupFilter() {
+    document.querySelectorAll('.filter button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.filter button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        document.querySelectorAll('#feature-grid .ftile').forEach(tile => { tile.hidden = !(f === 'all' || tile.dataset.status === f); });
+        updateCount(f);
+      });
+    });
+  }
+
+  function setupBootToggle() {
+    const frame = document.getElementById('bootFrame');
+    document.querySelectorAll('.seg button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        frame.classList.toggle('show-still', btn.dataset.mode === 'still');
+      });
+    });
+  }
+
+  /* ---------------- expanded sub-page ---------------- */
+  const view = document.getElementById('tile-view');
+  let currentId = null;     // tile shown in the sub-page
+  let pushed = false;       // true if opening added a history entry we can go back from
+  let returnFocus = null;   // tile to refocus on close
+  let hideTimer = null;
+
+  const findTile = id => FEATURE_TILES.find(t => t.id === id) || null;
+  const hashId = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return location.hash.slice(1); } };
+  const baseUrl = () => location.pathname + location.search;
+
+  function fillView(t) {
+    const status = STATUS_LABEL[t.status] ? t.status : 'wip';
+    document.getElementById('tv-crumb').textContent = 'oiria_os // ' + (t.tag || 'feature');
+    document.getElementById('tv-cat').textContent = t.tag || '';
+    const st = document.getElementById('tv-status');
+    st.className = 'st st-' + status;
+    st.textContent = status;
+    document.getElementById('tv-title').textContent = t.title;
+    const media = document.getElementById('tv-media');
+    const img = document.getElementById('tv-img');
+    if (t.media) { img.src = t.media; img.alt = t.title; media.hidden = false; } else { img.removeAttribute('src'); media.hidden = true; }
+    const lead = document.getElementById('tv-lead');
+    lead.textContent = t.summary || ''; lead.hidden = !t.summary;
+    const sub = document.getElementById('tv-sub');
+    sub.textContent = t.details || ''; sub.hidden = !t.details;
+    document.getElementById('tv-content').innerHTML = renderMarkdown(t.content || '');
+    const actions = document.getElementById('tv-actions');
+    actions.textContent = '';
+    if (t.link && safeUrl(t.link)) {
+      const ext = /^https?:\/\//i.test(t.link);
+      const a = el('a', 'btn');
+      a.href = t.link;
+      if (ext) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.appendChild(el('span', 'lbl', ext ? 'open link // new tab ->' : 'open ->'));
+      a.appendChild(el('span', 'sub', t.link.replace(/^https?:\/\//i, '')));
+      actions.appendChild(a);
+    }
+    actions.hidden = !actions.childNodes.length;
+    document.getElementById('tv-scroll').scrollTop = 0;
+  }
+
+  function lockScroll(lock) {
+    const root = document.documentElement;
+    if (lock) {
+      const sbw = window.innerWidth - root.clientWidth;
+      if (sbw > 0) document.body.style.paddingRight = sbw + 'px';
+      root.classList.add('tv-locked');
+    } else {
+      root.classList.remove('tv-locked');
+      document.body.style.paddingRight = '';
+    }
+  }
+
+  // push=true when the user clicked a tile; false when opened from the URL hash
+  function openTile(id, push) {
+    const t = findTile(id);
+    if (!t || !view) return;
+    clearTimeout(hideTimer);
+    const switching = currentId && currentId !== id && view.classList.contains('open');
+    if (!currentId) returnFocus = document.activeElement;
+    fillView(t);
+    currentId = id;
+    view.hidden = false;
+    view.setAttribute('aria-hidden', 'false');
+    lockScroll(true);
+    // next frame so the fade starts from opacity 0
+    requestAnimationFrame(() => requestAnimationFrame(() => view.classList.add('open')));
+    if (push && hashId() !== id) {
+      if (switching && pushed) history.replaceState({ tileView: id }, '', '#' + encodeURIComponent(id));
+      else { history.pushState({ tileView: id }, '', '#' + encodeURIComponent(id)); pushed = true; }
+    }
+    const closeBtn = view.querySelector('.tv-close');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function hideView() {
+    if (!currentId) return;
+    view.classList.remove('open');
+    view.setAttribute('aria-hidden', 'true');
+    currentId = null;
+    lockScroll(false);
+    hideTimer = setTimeout(() => { if (!currentId) view.hidden = true; }, 260);
+    const back = returnFocus && document.contains(returnFocus) ? returnFocus : null;
+    returnFocus = null;
+    if (back && typeof back.focus === 'function') back.focus({ preventScroll: true });
+  }
+
+  // user asked to close: go back if we pushed, otherwise just drop the hash
+  function requestClose() {
+    if (!currentId) return;
+    if (pushed) { pushed = false; history.back(); hideView(); }
+    else { history.replaceState(null, '', baseUrl()); hideView(); }
+  }
+
+  function setupView() {
+    if (!view) return;
+    view.querySelectorAll('[data-close]').forEach(n => n.addEventListener('click', requestClose));
+    window.addEventListener('keydown', e => {
+      if (!currentId) return;
+      if (e.key === 'Escape') {
+        const panel = document.getElementById('configPanel');
+        if (panel && !panel.hidden) return; // theme panel closes first
+        e.preventDefault();
+        requestClose();
+      } else if (e.key === 'Tab') {
+        // keep focus inside the dialog
+        const f = [...view.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])')].filter(n => n.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !view.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !view.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
+    });
+    // browser Back / Forward, and manual hash edits
+    window.addEventListener('popstate', () => {
+      const id = hashId();
+      if (id && findTile(id)) { if (id !== currentId) openTile(id, false); }
+      else { pushed = false; hideView(); }
+    });
+    window.addEventListener('hashchange', () => {
+      const id = hashId();
+      if (id && findTile(id)) { if (id !== currentId) openTile(id, false); }
+      else if (currentId) { pushed = false; hideView(); }
+    });
+    // deep link on load, e.g. oiria.html#ble
+    const id = hashId();
+    if (id && findTile(id)) openTile(id, false);
+  }
+
+  renderTiles();
+  setupFilter();
+  setupBootToggle();
+  setupView();
+})();
+</script>
+</body>
+</html>
