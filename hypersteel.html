@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hypersteel: a True First Person Shooter. make haste · lay waste">
+<meta name="theme-color" content="#08080c">
+<title>Hypersteel // trifractal_labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #7a00e6;
+  --red: #e01b24;
+  --ice: #eef4ff;
+  --black: #08080c;
+  --purple-soft: #b47cff;
+  --red-soft: #ff5a61;
+  --ice-dim: rgba(238, 244, 255, 0.62);
+  --display: 'Orbitron', 'Rajdhani', 'Arial Black', sans-serif;
+  --body: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--black); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--black);
+  color: var(--ice);
+  font-family: var(--body);
+  font-size: 18px;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 16px;
+}
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- panel ---------- */
+.panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  background: rgba(8, 8, 12, 0.95);
+  border: 1px solid var(--purple);
+  box-shadow: 8px 8px 0 0 var(--red);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(238, 244, 255, 0.028) 0 1px, transparent 1px 3px),
+    linear-gradient(rgba(122, 0, 230, 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(122, 0, 230, 0.07) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(45deg, transparent calc(50% - 1px), var(--red) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  pointer-events: none;
+}
+.corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+.corner.tl { top: -1px; left: -1px; border-top: 3px solid var(--red); border-left: 3px solid var(--red); }
+.corner.tr { top: -1px; right: -1px; border-top: 3px solid var(--ice); border-right: 3px solid var(--ice); }
+.corner.bl { bottom: -1px; left: -1px; border-bottom: 3px solid var(--ice); border-left: 3px solid var(--ice); }
+.corner.br { bottom: -1px; right: -1px; border-bottom: 3px solid var(--red); border-right: 3px solid var(--red); }
+.inner { position: relative; z-index: 1; padding: 0 28px 14px; }
+
+/* ---------- chrome ---------- */
+.chrome, .foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ice-dim);
+}
+.chrome {
+  margin: 0 -28px 16px;
+  padding: 7px 28px;
+  border-bottom: 1px solid var(--purple);
+  background: rgba(122, 0, 230, 0.14);
+}
+.chrome .brand { color: var(--ice); font-weight: 600; text-decoration: none; }
+.chrome .brand:hover, .chrome .brand:focus-visible { color: var(--ice); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.chrome .brand b { color: var(--red-soft); font-weight: 600; }
+.chrome .tag::before {
+  content: '';
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 7px;
+  background: var(--red);
+  vertical-align: 0;
+}
+
+/* ---------- hero ---------- */
+.hero { text-align: center; margin-bottom: 20px; }
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(38px, 8vw, 60px);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--ice);
+  text-shadow: 3px 3px 0 var(--purple), 6px 6px 0 var(--red);
+  padding-right: 0;
+  margin-right: -0.12em;
+}
+.tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+.tagline::before, .tagline::after {
+  content: '';
+  flex: 1 1 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red));
+}
+.tagline::after { background: linear-gradient(90deg, var(--red), transparent); }
+
+/* ---------- sections ---------- */
+.section { margin: 0 0 15px; }
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+.section-title .num { color: var(--red-soft); }
+.section-title .sep { color: var(--purple-soft); }
+.section-title::after {
+  content: '';
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--purple);
+}
+.section-text {
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid rgba(122, 0, 230, 0.8);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(238, 244, 255, 0.92);
+}
+.section-text + .section-text { margin-top: 10px; }
+.k { color: var(--ice); font-weight: 700; }
+.r { color: var(--red-soft); font-weight: 700; }
+.p { color: var(--purple-soft); font-weight: 700; }
+.dead { color: var(--red-soft); font-weight: 700; }
+.rise { color: rgba(238, 244, 255, 0.7); }
+.status {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  border: 1px solid var(--red);
+  background: rgba(224, 27, 36, 0.16);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+  color: var(--ice);
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.status::before { content: '// '; color: var(--red-soft); }
+
+/* ---------- links ---------- */
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-left: 14px;
+}
+.btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 12px 8px;
+  border: 1px solid rgba(238, 244, 255, 0.3);
+  background:
+    repeating-linear-gradient(135deg, rgba(238, 244, 255, 0.05) 0 1px, transparent 1px 6px),
+    rgba(8, 8, 12, 0.6);
+  font-family: var(--mono);
+  color: rgba(238, 244, 255, 0.7);
+  cursor: not-allowed;
+  user-select: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.btn .lbl {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.btn .st {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--purple-soft);
+}
+.btn.dl { border-color: rgba(224, 27, 36, 0.75); }
+.btn.dl .st { color: var(--red-soft); }
+
+/* ---------- footer ---------- */
+.foot {
+  margin: 16px -28px 0;
+  padding: 8px 28px 0;
+  border-top: 1px solid var(--purple);
+  text-transform: none;
+  letter-spacing: 0.06em;
+}
+.foot .wish { color: rgba(238, 244, 255, 0.72); }
+.foot .credit { color: var(--purple-soft); text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; }
+
+@media (max-width: 600px) {
+  body { padding: 18px 10px; justify-content: flex-start; font-size: 17px; }
+  .panel { box-shadow: 5px 5px 0 0 var(--red); }
+  .inner { padding: 0 16px 14px; }
+  .chrome { margin: 0 -16px 18px; padding: 7px 16px; font-size: 10px; letter-spacing: 0.1em; }
+  h1 { letter-spacing: 0.08em; margin-right: -0.08em; }
+  .tagline { font-size: 11px; letter-spacing: 0.24em; gap: 10px; margin-top: 16px; }
+  .section-text { font-size: 17.5px; padding-left: 11px; }
+  .links { grid-template-columns: 1fr; padding-left: 11px; gap: 8px; }
+  .btn { flex-direction: row; justify-content: space-between; align-items: baseline; }
+  .foot { margin: 18px -16px 0; padding: 9px 16px 0; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 10.5px; }
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<main class="panel">
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <div class="inner">
+    <div class="chrome">
+      <a class="brand" href="./" aria-label="trifractal_labs home">trifractal<b>_</b>labs</a>
+      <span class="tag">project // hypersteel</span>
+    </div>
+
+    <header class="hero">
+      <h1>HYPERSTEEL</h1>
+      <p class="tagline">make haste · lay waste</p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title"><span class="num">01</span> <span class="sep">//</span> About</h2>
+      <p class="section-text"><span class="k">Hypersteel</span> is to be a <span class="r">TFPS</span> (True First Person Shooter) where you play as <span class="p">Ryko</span>, the culmination of wartime engineering given flesh and metal, who fights with overpowered guns, a sword, these hands, and boots through her enemies' chest.</p>
+      <p class="section-text">Through megastructures, space, and squads of intelligent enemies based on wild sci-fi and real-life military tactics — <span class="k">make haste and lay waste</span>.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="num">02</span> <span class="sep">//</span> Inspiration</h2>
+      <p class="section-text">Mostly <span class="r">Titanfall</span> and a mix of ideas that congealed in my frontal cortex.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="num">03</span> <span class="sep">//</span> Progress</h2>
+      <p class="section-text"><span class="dead">Dead.</span> <span class="rise">But like some entities, if we can, we will rise from the grave and bring it back!</span> <span class="status">on hold</span></p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="num">04</span> <span class="sep">//</span> Links</h2>
+      <div class="links">
+        <span class="btn" role="link" aria-disabled="true" title="Wiki: pending"><span class="lbl">wiki</span><span class="st">[pending]</span></span>
+        <span class="btn" role="link" aria-disabled="true" title="MSC docs: pending"><span class="lbl">msc docs</span><span class="st">[pending]</span></span>
+        <span class="btn dl" role="link" aria-disabled="true" title="Download game: pending"><span class="lbl">download [pending]</span><span class="st">game build // offline</span></span>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span class="wish">god please let me get just one chance to finish what i started</span>
+      <span class="credit">trifractal_labs</span>
+    </footer>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var cv = document.getElementById('bg');
+  var ctx = cv.getContext('2d', { alpha: false });
+  var SCALE = 3;
+  var FPS = 28;
+
+  // 4-color Trifractal palette
+  var PAL = [[8, 8, 12], [122, 0, 230], [224, 27, 36], [238, 244, 255]];
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+  var W = 0, H = 0, img = null, buf = null, zb = null;
+  var EDGE = [0, 0, 0]; // edge color override: 0 none
+
+  function resize() {
+    W = Math.max(1, Math.ceil(window.innerWidth / SCALE));
+    H = Math.max(1, Math.ceil(window.innerHeight / SCALE));
+    cv.width = W; cv.height = H;
+    img = ctx.createImageData(W, H);
+    buf = new Float32Array(W * H * 3);
+    zb = new Float32Array(W * H);
+  }
+
+  // ---------- geometry ----------
+  function cube() {
+    var v = [], f = [];
+    for (var i = 0; i < 8; i++) v.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1]);
+    // faces with outward winding
+    f.push([0, 2, 3, 1]); f.push([4, 5, 7, 6]);
+    f.push([0, 1, 5, 4]); f.push([2, 6, 7, 3]);
+    f.push([0, 4, 6, 2]); f.push([1, 3, 7, 5]);
+    var e = [[0,1],[1,3],[3,2],[2,0],[4,5],[5,7],[7,6],[6,4],[0,4],[1,5],[3,7],[2,6]];
+    return { v: v, f: f, e: e };
+  }
+  function tetra() {
+    var v = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(function (p) { return p.map(function (c) { return c * 0.95; }); });
+    return { v: v, f: [[0,2,1],[0,1,3],[0,3,2],[1,2,3]], e: [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]] };
+  }
+  function octa() {
+    var v = [[1,0,0],[-1,0,0],[0,1.25,0],[0,-1.25,0],[0,0,1],[0,0,-1]];
+    var f = [[2,4,0],[2,1,4],[2,5,1],[2,0,5],[3,0,4],[3,4,1],[3,1,5],[3,5,0]];
+    var e = [[2,0],[2,1],[2,4],[2,5],[3,0],[3,1],[3,4],[3,5],[0,4],[4,1],[1,5],[5,0]];
+    return { v: v, f: f, e: e };
+  }
+  function tri() {
+    return { v: [[-1, -0.6, 0], [1, -0.6, 0], [0, 1.15, 0]], f: [[0, 1, 2]], e: [[0, 1], [1, 2], [2, 0]], flat: true };
+  }
+  function shard() {
+    // stretched octahedron: diamond shard
+    var o = octa();
+    return { v: o.v.map(function (p) { return [p[0] * 0.62, p[1] * 1.35, p[2] * 0.62]; }), f: o.f, e: o.e };
+  }
+  var GEO = { cube: cube(), tetra: tetra(), octa: octa(), tri: tri(), shard: shard() };
+
+  // ---------- scene: placed to frame the panel on the edges ----------
+  // x, y in 0..1 of viewport; kind; size (low-res px); color family; mode: solid | wire
+  // ---------- scene: 6 solid shapes, 3 on the far left edge, 3 on the far right ----------
+  // x, y in 0..1 of viewport; kind; size (low-res px); color: p purple, r red, i icy white
+  var OBJS = [
+    // left edge
+    { x: 0.070, y: 0.17, k: 'cube',  s: 23, c: 'p' },
+    { x: 0.062, y: 0.50, k: 'tetra', s: 24, c: 'r' },
+    { x: 0.072, y: 0.83, k: 'octa',  s: 22, c: 'i' },
+    // right edge
+    { x: 0.930, y: 0.17, k: 'octa',  s: 22, c: 'r' },
+    { x: 0.938, y: 0.50, k: 'cube',  s: 23, c: 'i' },
+    { x: 0.928, y: 0.83, k: 'tetra', s: 24, c: 'p' }
+  ];
+  OBJS.forEach(function (o, i) {
+    o.ph = i * 1.37;
+    o.rx = (i % 3 - 1) * 0.35 + 0.4;
+    o.ry = ((i * 7) % 5 - 2) * 0.22 + 0.3;
+    o.rz = ((i * 3) % 4 - 1.5) * 0.18;
+    o.sp = 0.35 + ((i * 13) % 7) * 0.07;
+  });
+
+  var LIGHT = (function () { var l = [-0.45, 0.7, 0.55]; var n = Math.hypot(l[0], l[1], l[2]); return l.map(function (c) { return c / n; }); })();
+
+  function rot(p, ax, ay, az) {
+    var x = p[0], y = p[1], z = p[2], c, s, t;
+    c = Math.cos(ax); s = Math.sin(ax); t = y * c - z * s; z = y * s + z * c; y = t;
+    c = Math.cos(ay); s = Math.sin(ay); t = x * c + z * s; z = -x * s + z * c; x = t;
+    c = Math.cos(az); s = Math.sin(az); t = x * c - y * s; y = x * s + y * c; x = t;
+    return [x, y, z];
+  }
+
+  function putPix(x, y, z, r, g, b) {
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    var i = y * W + x;
+    if (z >= zb[i]) return;
+    zb[i] = z;
+    buf[i * 3] = r; buf[i * 3 + 1] = g; buf[i * 3 + 2] = b;
+  }
+
+  function raster(a, b, c, col) {
+    var minX = Math.max(0, Math.floor(Math.min(a[0], b[0], c[0])));
+    var maxX = Math.min(W - 1, Math.ceil(Math.max(a[0], b[0], c[0])));
+    var minY = Math.max(0, Math.floor(Math.min(a[1], b[1], c[1])));
+    var maxY = Math.min(H - 1, Math.ceil(Math.max(a[1], b[1], c[1])));
+    var d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
+    if (Math.abs(d) < 1e-6) return;
+    for (var y = minY; y <= maxY; y++) {
+      for (var x = minX; x <= maxX; x++) {
+        var px = x + 0.5, py = y + 0.5;
+        var w0 = ((b[1] - c[1]) * (px - c[0]) + (c[0] - b[0]) * (py - c[1])) / d;
+        var w1 = ((c[1] - a[1]) * (px - c[0]) + (a[0] - c[0]) * (py - c[1])) / d;
+        var w2 = 1 - w0 - w1;
+        if (w0 < -0.001 || w1 < -0.001 || w2 < -0.001) continue;
+        var z = w0 * a[2] + w1 * b[2] + w2 * c[2];
+        putPix(x, y, z, col[0], col[1], col[2]);
+      }
+    }
+  }
+
+  function line(a, b, col) {
+    var x0 = Math.round(a[0]), y0 = Math.round(a[1]), x1 = Math.round(b[0]), y1 = Math.round(b[1]);
+    var dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
+    var sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+    var err = dx + dy, steps = Math.max(dx, -dy) || 1, n = 0;
+    for (;;) {
+      var t = n / steps;
+      putPix(x0, y0, a[2] + (b[2] - a[2]) * t - 0.02, col[0], col[1], col[2]);
+      if (x0 === x1 && y0 === y1) break;
+      var e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x0 += sx; }
+      if (e2 <= dx) { err += dx; y0 += sy; }
+      n++;
+    }
+  }
+
+  // mix two palette colors by t (0..1); dithering turns the mix into a Bayer pattern
+  function mix(a, b, t) { t = Math.max(0, Math.min(1, t)); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  var K = PAL[0], PU = PAL[1], RD = PAL[2], IC = PAL[3];
+
+  var FAM = {
+    p: { base: [122, 0, 230], edge: [238, 244, 255] },
+    r: { base: [224, 27, 36], edge: [238, 244, 255] },
+    i: { base: [200, 210, 240], edge: [224, 27, 36] }
+  };
+
+  function drawObj(o, t) {
+    var g = GEO[o.k];
+    var ax = o.rx + t * o.sp * 0.6, ay = o.ry + t * o.sp, az = o.rz + t * o.sp * 0.35;
+    var mob = W < 200; // portrait: push objects toward edges & shrink
+    var cx = o.x * W, cy = o.y * H + Math.sin(t * 0.6 + o.ph) * 2.2;
+    if (mob) {
+      cx = (o.x < 0.5 ? o.x * 0.55 : 1 - (1 - o.x) * 0.55) * W;
+      cy = (o.y < 0.5 ? o.y * 0.7 : 1 - (1 - o.y) * 0.7) * H + Math.sin(t * 0.6 + o.ph) * 2.2;
+    }
+    var size = o.s * (mob ? 0.62 : Math.min(1, Math.max(0.7, W / 420)));
+    var R = [];
+    for (var i = 0; i < g.v.length; i++) {
+      var p = rot(g.v[i], ax, ay, az);
+      var persp = 3.2 / (3.2 + p[2] * 0.55);
+      R.push([cx + p[0] * size * persp, cy - p[1] * size * persp, p[2], p]);
+    }
+    var fam = FAM[o.c];
+    {
+      for (var f = 0; f < g.f.length; f++) {
+        var face = g.f[f];
+        var P = face.map(function (k) { return R[k]; });
+        // normal in view space; camera looks toward +z, so visible faces have n.z < 0
+        var A = P[0][3], B = P[1][3], C = P[2][3];
+        var u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], v = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
+        var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        var nl = Math.hypot(n[0], n[1], n[2]) || 1;
+        n = n.map(function (q) { return q / nl; });
+        if (!g.flat && n[2] > 0) continue;
+        if (g.flat) {
+          // two-sided: flip normal toward viewer
+          if (n[2] > 0) n = n.map(function (q) { return -q; });
+          n[1] = -n[1];
+        } else {
+          n[1] = -n[1];
+        }
+        var diff = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] - n[2] * LIGHT[2]);
+        var lum = 0.12 + 0.88 * diff;
+        // strictly this shape's own color dithered against black
+        var own = o.c === 'p' ? PU : o.c === 'r' ? RD : IC;
+        var col = mix(K, own, 0.28 + 0.72 * lum);
+        for (var j = 1; j < P.length - 1; j++) raster(P[0], P[j], P[j + 1], col);
+      }
+      var ec = o.c === 'i' ? RD : IC;
+      for (var e = 0; e < g.e.length; e++) {
+        var a = R[g.e[e][0]], b = R[g.e[e][1]];
+        line([a[0], a[1], Math.min(a[2], b[2]) - 0.05], [b[0], b[1], Math.min(a[2], b[2]) - 0.05], ec);
+      }
+    }
+  }
+
+  function background(t) {
+    var cx = W * 0.5, cy = H * 0.5, maxD = Math.hypot(cx, cy);
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var i = y * W + x;
+        var dx = (x - cx) / cx; // -1..1
+        var r = Math.hypot(x - cx, y - cy) / maxD;
+        // dark vignette: near-black middle, color haze only toward the outer edges
+        var edge = Math.pow(Math.max(0, (r - 0.25) / 0.75), 1.6);
+        var side = Math.pow(Math.abs(dx), 1.4);
+        var haze = Math.max(edge * 0.72, side * 0.5);
+        var wave = 0.5 + 0.5 * Math.sin(x * 0.05 + y * 0.035 + t * 0.25);
+        var tint = 0.5 + 0.5 * Math.sin(dx * 2.2 + y * 0.012 - t * 0.15); // purple <-> red drift
+        var amt = haze * (0.46 + 0.14 * wave);
+        var col = mix(K, mix(PU, RD, tint * 0.85), amt);
+        buf[i * 3] = col[0]; buf[i * 3 + 1] = col[1]; buf[i * 3 + 2] = col[2];
+        zb[i] = 1e9;
+      }
+    }
+  }
+
+  function dither() {
+    var d = img.data;
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var i = y * W + x, o = i * 3, q = i * 4;
+        var th = (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+        var b1 = 0, b2 = 0, d1 = Infinity, d2 = Infinity;
+        for (var p = 0; p < 4; p++) {
+          var dr = buf[o] - PAL[p][0], dg = buf[o + 1] - PAL[p][1], db = buf[o + 2] - PAL[p][2];
+          var dist = dr * dr * 0.9 + dg * dg * 1.1 + db * db * 0.8;
+          if (dist < d1) { d2 = d1; b2 = b1; d1 = dist; b1 = p; }
+          else if (dist < d2) { d2 = dist; b2 = p; }
+        }
+        d1 = Math.sqrt(d1); d2 = Math.sqrt(d2);
+        var w2 = d1 / (d1 + d2 + 1e-6); // 0 = exactly nearest, 0.5 = halfway
+        var c = PAL[th < w2 ? b2 : b1];
+        d[q] = c[0]; d[q + 1] = c[1]; d[q + 2] = c[2]; d[q + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function frame(t) {
+    background(t);
+    // painter: far objects first isn't needed thanks to z-buffer
+    for (var i = 0; i < OBJS.length; i++) drawObj(OBJS[i], t);
+    dither();
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var start = performance.now(), last = 0, raf = 0;
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (now - last < 1000 / FPS - 1) return;
+    last = now;
+    frame((now - start) / 1000);
+  }
+  function begin() {
+    cancelAnimationFrame(raf);
+    if (reduce) frame(2.4); else raf = requestAnimationFrame(loop);
+  }
+  var rt = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { resize(); if (reduce) frame(2.4); }, 120);
+  });
+  resize();
+  frame(0);
+  begin();
+})();
+</script>
+</body>
+</html>
