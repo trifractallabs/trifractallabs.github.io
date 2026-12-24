@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>trifractal_labs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="overlayText">
+    <div class="brand">trifractal_labs</div>
+
+    <div class="tile-grid">
+
+      <!-- HYPERSTEEL -->
+      <div class="tile" onclick="window.open('https://drsupervillain.neocities.org/website_hypersteel', '_blank')">
+        <div class="tile-cat">games</div>
+        <div class="tile-img">[IMAGE]</div>
+        <div class="tile-title">[hypersteel]</div>
+        <div class="tile-desc">TFPS (Titanfall + Doom Eternal + Ultrakill energy). Ryko, mechs, NpcAI primitives, wallrun/slide, campaign in Godot. On hold but not dead.</div>
+      </div>
+
+      <!-- HARDWARE -->
+      <div class="tile" onclick="window.open('https://github.com/trifractallabs/OIRIA_OS_espIDF', '_blank')">
+        <div class="tile-cat">hardware</div>
+        <div class="tile-img">[IMAGE]</div>
+        <div class="tile-title">OIRIA / smartwatch</div>
+        <div class="tile-desc">ESP32-S3 cyberdeck-like smartwatch OS. Custom UI widgets, NimBLE, phone link. Any clever netrunner can connect to anything.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <button id="themeToggle" type="button" aria-expanded="false" aria-controls="configPanel">[theme]</button>
+
+  <div id="configPanel" hidden>
+    <div class="panel-head">
+      <span>theme</span>
+      <button id="closeConfig" type="button" aria-label="close theme panel">[x]</button>
+    </div>
+
+    <label>Presets:</label>
+    <div class="preset-row">
+      <button type="button" class="preset" data-preset="trifractal">trifractal</button>
+      <button type="button" class="preset" data-preset="classic">classic</button>
+    </div>
+
+    <label for="colorInput">Colors:</label>
+    <input type="text" id="colorInput" value="#7a00e6,#e01b24,#eef4ff,#08080c" />
+
+    <label for="opacityInput">Panel Opacity:</label>
+    <input type="range" id="opacityInput" min="0" max="1" step="0.02" value="0.98" />
+
+    <div class="panel-actions">
+      <button id="applyConfig" type="button">Apply</button>
+      <button id="resetConfig" type="button">Reset</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
