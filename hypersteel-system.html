@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Read-only map of the Hypersteel solar system. Realtime positions. Nothing here can be edited.">
+<meta name="theme-color" content="#08080c">
+<title>Solar system // Hypersteel</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="canonical" href="https://trifractallabs.github.io/hypersteel-system.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #7a00e6;
+  --red: #e01b24;
+  --ice: #eef4ff;
+  --black: #08080c;
+  --purple-soft: #b47cff;
+  --red-soft: #ff5a61;
+  --ice-dim: rgba(238, 244, 255, 0.62);
+  --line: rgba(122, 0, 230, 0.55);
+  --display: 'Orbitron', 'Rajdhani', 'Arial Black', sans-serif;
+  --body: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--black); color: var(--ice); }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: var(--body);
+  font-size: 18px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+button, a { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--purple);
+  background: rgba(122, 0, 230, 0.14);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bar a.back { text-decoration: none; color: var(--ice); }
+.bar a.back:hover, .bar a.back:focus-visible { color: var(--red-soft); }
+.bar h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  text-shadow: 2px 2px 0 var(--purple);
+}
+.bar .grow { flex: 1; }
+.ro {
+  border: 1px solid var(--red);
+  padding: 2px 8px;
+  color: var(--ice);
+  background: rgba(224, 27, 36, 0.16);
+}
+.ro::before { content: '// '; color: var(--red-soft); }
+.layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+}
+.mapwrap { position: relative; min-height: 280px; background: #07090d; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.cap {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ice-dim);
+  pointer-events: none;
+}
+aside {
+  min-height: 0;
+  overflow: auto;
+  border-left: 1px solid var(--purple);
+  padding: 14px 14px 28px;
+  background: rgba(8, 8, 12, 0.96);
+}
+.views, .chips, .tabs, .origin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.chips { flex-wrap: wrap; padding-bottom: 4px; }
+button.chip, button.tab {
+  min-height: 40px;
+  border: 1px solid rgba(238, 244, 255, 0.28);
+  background: rgba(8, 8, 12, 0.7);
+  color: var(--ice);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+button.on { background: var(--purple); border-color: var(--purple); color: var(--ice); }
+button.chip { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.dot { width: 9px; height: 9px; border-radius: 50%; }
+h2 {
+  margin: 8px 0 6px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 32px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-shadow: 2px 2px 0 var(--purple);
+}
+.lead, .muted { margin: 0 0 8px; line-height: 1.35; }
+.muted { color: var(--ice-dim); }
+h3 {
+  margin: 14px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+th[colspan] { text-align: center; font-family: var(--display); letter-spacing: 0.08em; }
+th[scope="row"] { width: 38%; font-weight: 500; color: var(--ice-dim); }
+dl { display: grid; grid-template-columns: 6.2rem 1fr; gap: 6px 10px; margin: 0; }
+dt { color: var(--ice-dim); }
+dd { margin: 0; }
+.err { padding: 24px; color: var(--red-soft); font-family: var(--mono); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: minmax(240px, 46vh) minmax(0, 1fr); }
+  aside { border-left: 0; border-top: 1px solid var(--purple); }
+  h2 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="./hypersteel.html">&larr; hypersteel</a>
+  <h1>Solar system</h1>
+  <span class="grow"></span>
+  <span id="clock"></span>
+  <span class="ro">read only</span>
+</header>
+<div class="layout">
+  <div class="mapwrap">
+    <canvas id="c" aria-label="Hypersteel solar system, read only"></canvas>
+    <div class="cap" id="cap"></div>
+  </div>
+  <aside id="side"><p class="muted">Loading the chart…</p></aside>
+</div>
+<script>
+(function () {
+  "use strict";
+  var EPOCH = 2461405.5;
+  var VIEWS = [
+    ["system", "System"],
+    ["inner", "Inner"],
+    ["outer", "Outer"],
+    ["binary", "Enyo–Mars"],
+    ["moons", "Moons"]
+  ];
+  var MAIN = ["inner", "venus", "terra", "ceres", "jupiter", "saturn", "enyo", "mars", "neptune", "pluto"];
+  var ORDER = ["pluto", "neptune", "saturn", "jupiter", "ceres", "terra", "venus", "inner", "enyo", "mars", "sun"];
+  var RINGS = [0.723, 1, 2.77, 5.2, 9.58, 19.2, 30.07, 39.48];
+  var SIZE = { sun: 18, inner: 5, venus: 7, terra: 7, ceres: 6, jupiter: 16, saturn: 14, enyo: 8, mars: 6, neptune: 10, pluto: 5, ganymede: 5, titan: 5 };
+  var state = { view: "system", origin: "canon", panel: "about", selected: "ceres" };
+  var cat, byId, elems, bodies, hits = [];
+
+  function jdNow() { return Date.now() / 86400000 + 2440587.5; }
+  function years(jd) { return (jd - EPOCH) / 365.25; }
+  function kepler(a, e, period, phase, t) {
+    if (!a) return { x: 0, y: 0 };
+    var M = ((t / period) * Math.PI * 2 + phase) % (Math.PI * 2);
+    var E = M, i;
+    for (i = 0; i < 8; i++) E = M + e * Math.sin(E);
+    return { x: a * (Math.cos(E) - e), y: a * Math.sqrt(1 - e * e) * Math.sin(E) };
+  }
+  function specks(count, aMin, aMax, seed) {
+    var s = seed, out = [], i;
+    function rnd() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+    for (i = 0; i < count; i++) out.push({ a: aMin + rnd() * (aMax - aMin), phase: rnd() * Math.PI * 2, e: rnd() * 0.12 });
+    return out;
+  }
+  var INNER = specks(70, 0.28, 0.52, 11);
+  var MAINBELT = specks(90, 2.15, 3.35, 29);
+
+  function offset(el, jd, faceOn) {
+    var ma = el.ma + el.nDay * (jd - EPOCH);
+    var M = ((ma % 360) + 360) % 360 * (Math.PI / 180);
+    var E = M, k;
+    for (k = 0; k < 12; k++) E = M + el.e * Math.sin(E);
+    var x = el.a * (Math.cos(E) - el.e);
+    var y = el.a * Math.sqrt(1 - el.e * el.e) * Math.sin(E);
+    var w = el.peri * Math.PI / 180, cw = Math.cos(w), sw = Math.sin(w);
+    if (faceOn) return { x: cw * x - sw * y, y: sw * x + cw * y };
+    var I = el.i * Math.PI / 180, O = el.node * Math.PI / 180;
+    var cO = Math.cos(O), sO = Math.sin(O), cI = Math.cos(I);
+    return {
+      x: (cw * cO - sw * sO * cI) * x + (-sw * cO - cw * sO * cI) * y,
+      y: (cw * sO + sw * cO * cI) * x + (-sw * sO + cw * cO * cI) * y
+    };
+  }
+  function sky(id, jd, faceOn) {
+    if (id === "sun") return { x: 0, y: 0 };
+    if (id === "inner") return kepler(0.39, 0.08, 0.24, 0.4, years(jd));
+    var el = elems[id];
+    if (!el) return { x: 0, y: 0 };
+    var local = offset(el, jd, faceOn && el.primary !== "sun");
+    if (el.primary === "sun") return local;
+    var parent = sky(el.primary, jd, false);
+    return { x: parent.x + local.x, y: parent.y + local.y };
+  }
+  function moonsOf(id) {
+    return bodies.filter(function (m) { return m.primary === id && m.id !== "mars"; });
+  }
+  function moonHost(id) {
+    var b = byId[id];
+    if (!b || id === "sun") return null;
+    if (b.primary !== "sun" && id !== "mars") return b.primary;
+    if (moonsOf(id).length) return id;
+    return null;
+  }
+  function pxOf(id) { return SIZE[id] || 4; }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function chip(b, on, fn) {
+    var btn = el("button", "chip" + (on ? " on" : ""));
+    btn.type = "button";
+    var d = el("span", "dot");
+    d.style.background = b.disc || "#eef4ff";
+    btn.appendChild(d);
+    btn.appendChild(document.createTextNode(b.id === "ceres" && state.origin === "real" ? "Big Ceres" : b.name));
+    btn.addEventListener("click", fn);
+    return btn;
+  }
+
+  function renderSide() {
+    var side = document.getElementById("side");
+    side.textContent = "";
+    var views = el("div", "views");
+    VIEWS.forEach(function (v) {
+      var b = el("button", "tab" + (state.view === v[0] ? " on" : ""), v[1]);
+      b.type = "button";
+      b.addEventListener("click", function () { state.view = v[0]; renderSide(); });
+      views.appendChild(b);
+    });
+    side.appendChild(views);
+    var origin = el("div", "origin");
+    [["canon", "In universe"], ["real", "Real"]].forEach(function (o) {
+      var b = el("button", "tab" + (state.origin === o[0] ? " on" : ""), o[1]);
+      b.type = "button";
+      b.addEventListener("click", function () { state.origin = o[0]; renderSide(); });
+      origin.appendChild(b);
+    });
+    side.appendChild(origin);
+    var row = el("div", "chips");
+    MAIN.forEach(function (id) {
+      var b = byId[id];
+      if (!b) return;
+      row.appendChild(chip(b, state.selected === id, function () {
+        state.selected = id;
+        if (id === "mars" || id === "enyo") state.view = "binary";
+        else if (moonsOf(id).length) state.view = "moons";
+        else if (b.a >= 5) state.view = "outer";
+        else state.view = "inner";
+        renderSide();
+      }));
+    });
+    side.appendChild(row);
+    var host = moonHost(state.selected);
+    if (host) {
+      var row2 = el("div", "chips");
+      [byId[host]].concat(moonsOf(host)).forEach(function (b) {
+        row2.appendChild(chip(b, state.selected === b.id, function () {
+          state.selected = b.id;
+          state.view = "moons";
+          renderSide();
+        }));
+      });
+      side.appendChild(row2);
+    }
+    var body = byId[state.selected];
+    var brief = body.brief || {};
+    var o = state.origin;
+    side.appendChild(el("h2", null, body.id === "ceres" && o === "real" ? "Big Ceres" : body.name));
+    side.appendChild(el("p", "lead", (brief.line && brief.line[o]) || ""));
+    side.appendChild(el("p", "muted", brief.factionsLine || ""));
+    var tabs = el("div", "tabs");
+    [["about", "About"], ["military", "Military"], ["chart", "Chart"]].forEach(function (t) {
+      var b = el("button", "tab" + (state.panel === t[0] ? " on" : ""), t[1]);
+      b.type = "button";
+      b.addEventListener("click", function () { state.panel = t[0]; renderSide(); });
+      tabs.appendChild(b);
+    });
+    side.appendChild(tabs);
+    if (state.panel === "about") {
+      side.appendChild(el("h3", null, "Environment"));
+      side.appendChild(el("p", "lead", (brief.environment && brief.environment[o]) || ""));
+      side.appendChild(el("h3", null, "History"));
+      side.appendChild(el("p", "lead", (body.history && body.history[o]) || ""));
+    } else if (state.panel === "military") {
+      var mil = brief.military || {};
+      side.appendChild(el("h3", null, "Active factions"));
+      side.appendChild(el("p", "lead", mil.factions || ""));
+      side.appendChild(el("h3", null, "Civilians"));
+      var dl = el("dl");
+      [["Civpop", mil.civpop], ["Cities", mil.cities]].forEach(function (r) {
+        dl.appendChild(el("dt", null, r[0]));
+        dl.appendChild(el("dd", null, r[1] || ""));
+      });
+      side.appendChild(dl);
+      side.appendChild(el("h3", null, "Supply"));
+      var dl2 = el("dl");
+      [["Produces", mil.produces], ["Needs", mil.needs]].forEach(function (r) {
+        dl2.appendChild(el("dt", null, r[0]));
+        dl2.appendChild(el("dd", null, r[1] || ""));
+      });
+      side.appendChild(dl2);
+      side.appendChild(el("h3", null, "Troops"));
+      var table = el("table");
+      (mil.troops || []).forEach(function (row) {
+        var tr = el("tr");
+        var th = el("th", null, row.category);
+        th.scope = "row";
+        tr.appendChild(th);
+        tr.appendChild(el("td", null, row.detail));
+        table.appendChild(tr);
+      });
+      side.appendChild(table);
+    } else {
+      var sheet = (body.sheet && body.sheet[o]) || {};
+      var groups = [
+        ["Orbital characteristics", [["Semi-major axis", sheet.orbit], ["From the Sun", sheet.distance], ["Eccentricity", sheet.eccen], ["Orbital period", sheet.period], ["Satellites", sheet.satellites]]],
+        ["Physical characteristics", [["Mass", sheet.mass], ["Radius", sheet.radius], ["Surface", sheet.surface], ["Biomes", sheet.biomes]]],
+        ["Atmosphere", [["Composition", sheet.air]]],
+        ["Settlement", [["Population", sheet.pop], ["Facilities", sheet.facilities]]]
+      ];
+      var info = el("table");
+      var head = el("tr");
+      var hh = el("th", null, "Info");
+      hh.colSpan = 2;
+      head.appendChild(hh);
+      info.appendChild(head);
+      groups.forEach(function (g) {
+        var tr = el("tr");
+        var th = el("th", null, g[0]);
+        th.colSpan = 2;
+        tr.appendChild(th);
+        info.appendChild(tr);
+        g[1].forEach(function (r) {
+          var tr2 = el("tr");
+          var th2 = el("th", null, r[0]);
+          th2.scope = "row";
+          tr2.appendChild(th2);
+          tr2.appendChild(el("td", null, r[1] || ""));
+          info.appendChild(tr2);
+        });
+      });
+      side.appendChild(info);
+    }
+  }
+
+  var canvas = document.getElementById("c");
+  var wrap = canvas.parentElement;
+  var ctx = canvas.getContext("2d");
+  function frame() {
+    var jd = jdNow();
+    var v = state.view;
+    var sel = state.selected;
+    var host = moonHost(sel) || sel;
+    var close = v === "binary" || v === "moons";
+    var sats = v === "moons" ? moonsOf(host) : [];
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#07090d";
+    ctx.fillRect(0, 0, w, h);
+    var outerA = sats.reduce(function (m, b) { return Math.max(m, b.a * (1 + b.e)); }, 0);
+    var moonMax = Math.max(outerA * 2.2, 1e-4);
+    var follow = v === "binary" ? sky("enyo", jd) : v === "moons" ? sky(host, jd) : { x: 0, y: 0 };
+    var maxAU = v === "binary" ? 0.12 : v === "moons" ? moonMax : v === "inner" ? 3.6 : 52;
+    var log = v === "system";
+    var cx = w * 0.5, cy = h * 0.52, radiusPx = Math.min(w, h) * 0.42;
+    function project(x, y) {
+      var dx = x - follow.x, dy = y - follow.y, r = Math.hypot(dx, dy), ang = Math.atan2(dy, dx), u = 0;
+      if (r > 1e-6) {
+        if (log) u = Math.log(Math.max(r, 0.18) / 0.18) / Math.log(maxAU / 0.18);
+        else u = r / maxAU;
+      }
+      return { sx: cx + Math.cos(ang) * u * radiusPx, sy: cy + Math.sin(ang) * u * radiusPx, u: u };
+    }
+    function ring(au, color) {
+      ctx.beginPath();
+      for (var i = 0; i <= 128; i++) {
+        var a = (i / 128) * Math.PI * 2;
+        var p = project(follow.x + Math.cos(a) * au, follow.y + Math.sin(a) * au);
+        if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    if (v !== "binary" && v !== "moons") {
+      RINGS.forEach(function (au) { ring(au, "rgba(238,244,255,0.08)"); });
+      var t = years(jd);
+      function belt(list, color) {
+        list.forEach(function (s) {
+          var p0 = kepler(s.a, s.e, Math.pow(s.a, 1.5), s.phase, t);
+          var p = project(p0.x, p0.y);
+          ctx.fillStyle = color;
+          ctx.fillRect(p.sx, p.sy, 1.5, 1.5);
+        });
+      }
+      if (v !== "outer") belt(INNER, "rgba(154,163,160,0.7)");
+      if (v !== "inner") belt(MAINBELT, "rgba(215,196,154,0.45)");
+    } else if (v === "binary") ring(0.04, "rgba(180,124,255,0.45)");
+    else sats.forEach(function (m) { ring(m.a, "rgba(238,244,255,0.28)"); });
+
+    var draw = v === "binary" ? ["enyo", "mars"] : v === "moons" ? [host].concat(sats.map(function (m) { return m.id; })) : ORDER;
+    hits = [];
+    draw.forEach(function (id) {
+      var b = byId[id];
+      if (!b) return;
+      if (v === "inner" && (id === "jupiter" || id === "saturn" || id === "neptune" || id === "enyo" || id === "pluto")) return;
+      if (v === "outer" && (id === "venus" || id === "inner")) return;
+      var pos = sky(id, jd, close);
+      var p = project(pos.x, pos.y);
+      if (id !== "sun" && !close && p.u > 1.05) return;
+      var rad = id === "sun" ? pxOf(id) : Math.max(3.5, pxOf(id) * (v === "binary" ? 1.3 : 0.85));
+      if (v === "moons" && sats.length) {
+        if (id === host) {
+          var innerA = Math.min.apply(null, sats.map(function (m) { return m.a * (1 - m.e); }));
+          rad = Math.min(rad, Math.max(4, (innerA / maxAU) * radiusPx * 0.42));
+        } else rad = Math.max(rad, 4);
+      }
+      if (id === "sun") {
+        var g = ctx.createRadialGradient(p.sx, p.sy, 2, p.sx, p.sy, rad * 3.2);
+        g.addColorStop(0, "rgba(224,27,36,0.45)");
+        g.addColorStop(1, "rgba(224,27,36,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, rad * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+      ctx.fillStyle = b.disc || "#eef4ff";
+      ctx.fill();
+      if (state.selected === id) {
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, rad + 4, 0, Math.PI * 2);
+        ctx.strokeStyle = "#eef4ff";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      var show = id !== "inner" && (state.selected === id || v === "binary" || v === "moons" || id === "ceres" || id === "enyo" || id === "pluto");
+      if (show) {
+        ctx.font = "600 12px Rajdhani, sans-serif";
+        ctx.fillStyle = "#eef4ff";
+        ctx.fillText(b.name, p.sx + rad + 6, p.sy + 4);
+      }
+      hits.push({ id: id, x: p.sx, y: p.sy, r: Math.max(rad, 14) });
+    });
+    var hostName = byId[host] ? byId[host].name : "";
+    document.getElementById("cap").textContent = v === "moons"
+      ? "Around " + hostName + " · realtime · read only"
+      : v === "system"
+        ? "Realtime · log radius · read only"
+        : "Realtime · read only";
+    var d = new Date();
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    document.getElementById("clock").textContent = d.getUTCDate() + " " + months[d.getUTCMonth()] + " " + d.getUTCFullYear() + " " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " UTC";
+    requestAnimationFrame(frame);
+  }
+
+  canvas.addEventListener("pointerdown", function (e) {
+    var rect = canvas.getBoundingClientRect();
+    var x = e.clientX - rect.left, y = e.clientY - rect.top;
+    var best = null, bestD = 28;
+    hits.forEach(function (h) {
+      var d = Math.hypot(h.x - x, h.y - y);
+      if (d < bestD && d < h.r + 10) { best = h; bestD = d; }
+    });
+    if (!best) return;
+    state.selected = best.id;
+    if (best.id === "mars" || best.id === "enyo") state.view = "binary";
+    else if (moonsOf(best.id).length || (moonHost(best.id) && moonHost(best.id) !== best.id)) state.view = "moons";
+    renderSide();
+  });
+
+  fetch("./hypersteel-system.json")
+    .then(function (r) { if (!r.ok) throw new Error("chart " + r.status); return r.json(); })
+    .then(function (data) {
+      cat = data;
+      bodies = data.bodies || [];
+      byId = {};
+      bodies.forEach(function (b) { byId[b.id] = b; });
+      elems = {};
+      (data.ephemeris || []).forEach(function (e) { elems[e.id] = e; });
+      renderSide();
+      requestAnimationFrame(frame);
+    })
+    .catch(function () {
+      document.getElementById("side").textContent = "";
+      document.getElementById("side").appendChild(el("p", "err", "The chart did not load."));
+    });
+})();
+</script>
+</body>
+</html>

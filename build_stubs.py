@@ -582,7 +582,7 @@ def render_stub(t, base):
 def render_sitemap(base, tiles):
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="%s">' % ns]
-    urls = [base + "/", base + "/hypersteel.html", base + "/oiria.html"] + [stub_url(base, t["id"]) for t in tiles]
+    urls = [base + "/", base + "/hypersteel.html", base + "/hypersteel-system.html", base + "/oiria.html"] + [stub_url(base, t["id"]) for t in tiles]
     for u in urls:
         lines.append("  <url><loc>%s</loc></url>" % esc(u))
     lines.append("</urlset>")

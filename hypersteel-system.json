@@ -1,0 +1,2759 @@
+{
+  "schema": 1,
+  "id": "hypersteel-system",
+  "revision": "2026.12.31.1",
+  "clock": "realtime",
+  "epoch": {
+    "jd": 2461405.5,
+    "calendar": "2026-12-31T00:00:00 TDB"
+  },
+  "frame": "ecliptic J2000, xy, AU",
+  "propagation": "jd = unix_ms/86400000 + 2440587.5. Mean anomaly in degrees is ma + nDay * (jd - epoch.jd). Solve Kepler, rotate by argument of perihelion, inclination, and node, and add a satellite to its primary. The clock is civil time. Nothing in this file is sped up.",
+  "units": {
+    "distance": "AU",
+    "period": "year",
+    "eccentricity": "0–1"
+  },
+  "origins": [
+    "real",
+    "canon"
+  ],
+  "defaultOrigin": "canon",
+  "note": "Encyclopedia the deployment map opens when a body is selected. Campaign state is not in this file. Fetch the same document from https://raw.githubusercontent.com/trifractallabs/hypersteel-solar-sim/main/system.json. The sky is realtime: current position, civil clock, no sped-up run.",
+  "bodies": [
+    {
+      "id": "sun",
+      "name": "Sun",
+      "a": 0,
+      "e": 0,
+      "period": 1,
+      "phase": 0,
+      "primary": "sun",
+      "disc": "#e4a04a",
+      "tag": {
+        "real": "Star",
+        "canon": "Star"
+      },
+      "summary": {
+        "real": "The same star. Everything else on this chart is measured against it.",
+        "canon": "The star. Distances on every map are measured from here."
+      },
+      "history": {
+        "real": "Formed with the rest of the system about 4.6 billion years ago. This chart does not change it.",
+        "canon": "The star the maps are drawn from. The encyclopedia does not treat it as a destination."
+      },
+      "brief": {
+        "line": {
+          "real": "The same star as ours.",
+          "canon": "The star at the center of every map."
+        },
+        "factionsLine": "Nobody fights a star.",
+        "environment": {
+          "real": "Plasma and a photosphere. There is no air and no ground.",
+          "canon": "Plasma and a photosphere. There is no air and no ground."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Light and heat.",
+          "needs": "Nothing this board can ship.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Solar-type star. Unchanged from the familiar Sun.",
+          "orbit": "Center of the system.",
+          "mass": "1 solar mass.",
+          "radius": "1 solar radius.",
+          "air": "Plasma. No sky.",
+          "surface": "Photosphere. Not a landing site.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "Does not orbit a primary in this chart.",
+          "eccen": "—",
+          "satellites": "The planets and belts below. No Mercury.",
+          "distance": "0"
+        },
+        "canon": {
+          "desc": "The star at the center of the charts.",
+          "orbit": "Center of the system.",
+          "mass": "1 solar mass.",
+          "radius": "1 solar radius.",
+          "air": "Plasma. No sky.",
+          "surface": "Photosphere. Not a landing site.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "Does not orbit.",
+          "eccen": "—",
+          "satellites": "The planets and both belts.",
+          "distance": "0"
+        }
+      }
+    },
+    {
+      "id": "inner",
+      "name": "Inner belt",
+      "a": 0.39,
+      "e": 0.08,
+      "period": 0.24,
+      "phase": 0.4,
+      "primary": "sun",
+      "disc": "#9aa3a0",
+      "tag": {
+        "real": "Belt · Mercury’s slot",
+        "canon": "Belt"
+      },
+      "summary": {
+        "real": "A dense asteroid belt where Mercury would be. Low mass. The missing planet was not noticed until decent telescopes.",
+        "canon": "The inner belt, between the Sun and Venus. There is no planet inside Venus."
+      },
+      "history": {
+        "real": "The orbit where Mercury would sit is a belt. The mass is low. Nobody marked it as a missing planet until telescopes were good enough to care.",
+        "canon": "No planet was ever charted inside Venus. A survey wrote that down and moved on to worlds with ground."
+      },
+      "brief": {
+        "line": {
+          "real": "A rubble belt in the orbit where Mercury would be.",
+          "canon": "Rubble inside Venus, where a planet is not."
+        },
+        "factionsLine": "Prospectors and haulers. No flag worth a war.",
+        "environment": {
+          "real": "Vacuum, rock, and metal. No sky.",
+          "canon": "Vacuum, rock, and metal. Ships only."
+        },
+        "military": {
+          "factions": "Independent claims. No garrison and no state.",
+          "civpop": "Crews. Nobody lives on a stone.",
+          "cities": "None.",
+          "produces": "Metal, and the odd pocket of ice.",
+          "needs": "Fuel, food, and a haul back inward.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "Haulers. Sometimes an armed escort."
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Occupies the orbital slot of Mercury. Treated as low-mass markers, not a second planet.",
+          "orbit": "About 0.3–0.5 AU, eccentric rubble.",
+          "mass": "Low. Not dynamically important.",
+          "radius": "No single body.",
+          "air": "Vacuum.",
+          "surface": "Rock and metal fragments.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "Roughly 0.2–0.4 yr, by stone.",
+          "eccen": "Spread. Typical stones ~0.1.",
+          "satellites": "None",
+          "distance": "0.3–0.5 AU"
+        },
+        "canon": {
+          "desc": "The inner belt. Surveyors found no planet here, wrote a short paper, and moved on.",
+          "orbit": "0.3–0.5 AU.",
+          "mass": "Low. Markers on the chart, not a world.",
+          "radius": "No single body.",
+          "air": "Vacuum.",
+          "surface": "Rock and metal fragments.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "Roughly 0.2–0.4 yr, by stone.",
+          "eccen": "Spread. Typical stones ~0.1.",
+          "satellites": "None",
+          "distance": "0.3–0.5 AU"
+        }
+      }
+    },
+    {
+      "id": "venus",
+      "name": "Venus",
+      "a": 0.723,
+      "e": 0.007,
+      "period": 0.615,
+      "phase": 1.2,
+      "primary": "sun",
+      "disc": "#e6c07b",
+      "tag": {
+        "real": "Planet",
+        "canon": "Planet"
+      },
+      "summary": {
+        "real": "Familiar Venus. Same orbit, same crushing carbon-dioxide air. Inside the inner belt’s outer edge.",
+        "canon": "The second planet. A bright, clouded world on a nearly circular orbit."
+      },
+      "history": {
+        "real": "The same Venus as ours. A runaway greenhouse, a carbon-dioxide sky, and no moons. Hypersteel does not rewrite it.",
+        "canon": "Clouded for as long as it has been watched. There is no settlement entry because there is nothing to settle."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Venus: a crushing carbon-dioxide greenhouse.",
+          "canon": "A clouded world with no ground anyone can use."
+        },
+        "factionsLine": "Empty. There is no faction to hold it.",
+        "environment": {
+          "real": "About 92 bar of carbon dioxide and a surface near 460 °C.",
+          "canon": "Yellow-white murk, crushing pressure, and a surface that cooks."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing worth the landing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Matches our Venus. Not rewritten for Hypersteel.",
+          "orbit": "0.723 AU around the Sun.",
+          "mass": "0.82 Earth.",
+          "radius": "6,052 km.",
+          "air": "About 92 bar, almost all carbon dioxide. Sky is a yellow-white murk.",
+          "surface": "About 460 °C. Basalt plains, highlands, no liquid water.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.62 yr around the Sun.",
+          "eccen": "0.007",
+          "satellites": "None",
+          "distance": "0.723 AU"
+        },
+        "canon": {
+          "desc": "Second planet from the star. Clouded, slow, and empty.",
+          "orbit": "0.723 AU around the Sun.",
+          "mass": "0.82 Earth.",
+          "radius": "6,052 km.",
+          "air": "About 92 bar, almost all carbon dioxide. Sky is yellow-white.",
+          "surface": "About 460 °C. Rock plains and highlands.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.62 yr around the Sun.",
+          "eccen": "0.007",
+          "satellites": "None",
+          "distance": "0.723 AU"
+        }
+      }
+    },
+    {
+      "id": "terra",
+      "name": "Terra",
+      "a": 1,
+      "e": 0.017,
+      "period": 1,
+      "phase": 0.2,
+      "primary": "sun",
+      "disc": "#6f9ec4",
+      "tag": {
+        "real": "Planet",
+        "canon": "Planet"
+      },
+      "summary": {
+        "real": "Our Earth, renamed Terra so “earth” can mean any world you can stand on. Its moon is Luna.",
+        "canon": "Terra, third from the star and home of the campaign. “Earth” is no longer a name. It means a world you can put boots on."
+      },
+      "history": {
+        "real": "The familiar planet, then Lost 75. The plants went purple. Equatorial tree-coral grew on desal spines and is not cleared without opening the vault.",
+        "canon": "Home of the campaign. Lost 75 turned the flora purple and locked tree-coral onto the equator. People still live and fight in the temperate belts."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Earth, called Terra so “earth” can mean any world you can stand on.",
+          "canon": "Terra, the inhabited world, and the war the campaign is about."
+        },
+        "factionsLine": "Chinese and Japanese coalitions are fighting in the temperate belts, and merc companies hire to either side.",
+        "environment": {
+          "real": "Familiar air and oceans. Purple flora since Lost 75, and tree-coral locked to the equator.",
+          "canon": "Blue sky, one atmosphere, oxygen near 19% by 2157. The equator is tree-coral. The temperate belts are where people live."
+        },
+        "military": {
+          "factions": "Chinese coalition. Japanese coalition. Merc companies on contract, not a third state. The tree-coral is not a side.",
+          "civpop": "Inhabited. No census on this board.",
+          "cities": "Tokyo, Osaka, Shanghai, and Beijing are the nodes being watched.",
+          "produces": "Food, manufactured goods, ammunition, and ships.",
+          "needs": "Ammunition, fuel, and spare parts. Equatorial roads are closed by the coral.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "Both coalitions, in strength, plus hired merc companies."
+            },
+            {
+              "category": "Armor",
+              "detail": "Both coalitions. Conventional."
+            },
+            {
+              "category": "Air",
+              "detail": "Both coalitions. The temperate belts are contested."
+            },
+            {
+              "category": "Space",
+              "detail": "Lift exists. It is not a garrison."
+            },
+            {
+              "category": "Militia",
+              "detail": "City defense on both sides."
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "The familiar planet, called Terra in-universe, plus the Lost 75 biosphere: purple plants, equatorial tree-coral on desal spines, sister ocean blooms.",
+          "orbit": "1.00 AU around the Sun.",
+          "mass": "1 Terra, which is 1 Earth.",
+          "radius": "6,371 km.",
+          "air": "About 1 atm. Nitrogen, oxygen near 19% by 2157. Blue sky.",
+          "surface": "Oceans and continents. Equator overgrown. Temperate belts still lived-in.",
+          "biomes": "Purple-flora temperate, equatorial tree-coral, ocean blooms, ice at the poles.",
+          "pop": "Inhabited. No census on this chart.",
+          "facilities": "Cities and war industry. Not itemized here.",
+          "period": "1.00 yr around the Sun.",
+          "eccen": "0.017",
+          "satellites": "Luna, 384,400 km.",
+          "distance": "1.00 AU"
+        },
+        "canon": {
+          "desc": "The inhabited world. After Lost 75 the plants are purple and the equator grows tree-coral that cannot be cleared without opening the vault.",
+          "orbit": "1.00 AU around the Sun.",
+          "mass": "1 Terra. Every other mass on this chart is measured against it.",
+          "radius": "6,371 km.",
+          "air": "About 1 atm. Nitrogen and oxygen. Oxygen is 19% by 2157. Blue sky.",
+          "surface": "Oceans, continents, and an equatorial holobiont of tree-coral.",
+          "biomes": "Purple flora, equatorial tree-coral, ocean blooms, polar ice.",
+          "pop": "Inhabited. No census on this chart.",
+          "facilities": "Cities and the war. Not itemized here.",
+          "period": "1.00 yr around the Sun.",
+          "eccen": "0.017",
+          "satellites": "Luna, 384,400 km.",
+          "distance": "1.00 AU"
+        }
+      }
+    },
+    {
+      "id": "ceres",
+      "name": "Ceres",
+      "a": 2.77,
+      "e": 0.076,
+      "period": 4.6,
+      "phase": 2.4,
+      "primary": "sun",
+      "disc": "#d7c49a",
+      "tag": {
+        "real": "Dwarf · 2× familiar mass",
+        "canon": "Dwarf"
+      },
+      "summary": {
+        "real": "The familiar main-belt dwarf, doubled in mass and scaled up at the same density. Still not a planet. Jupiter does not care.",
+        "canon": "Largest body in the main belt. A rock-ice dwarf on a quiet 4.6 year orbit. The giants do not feel it."
+      },
+      "history": {
+        "real": "The familiar dwarf, doubled in mass at the same density, so the radius grew by about a quarter. The orbit did not move. Jupiter still does not care.",
+        "canon": "The large rock-ice body of the main belt. It has been round, airless, and empty for as long as the chart has existed."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Ceres, doubled in mass at the same density.",
+          "canon": "The large rock-ice dwarf of the main belt."
+        },
+        "factionsLine": "A caretaker dock. Nobody is fighting over it.",
+        "environment": {
+          "real": "Airless rock and ice. Gravity about 0.036 g, up from a familiar 0.029 g.",
+          "canon": "Airless. Black sky, salt-bright patches, gravity about 0.036 g."
+        },
+        "military": {
+          "factions": "Dock authority. No contest.",
+          "civpop": "A rotating crew. Not a civilian population.",
+          "cities": "None. One dock.",
+          "produces": "Water ice and nickel-iron, in small lots.",
+          "needs": "Food, parts, and fuel from inward.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "Caretaker detachment."
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "The freighter that calls."
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Ceres at twice the mass. Same density, so the radius grows by 2^(1/3) ≈ 1.26. Orbit unchanged. Flavor only.",
+          "orbit": "2.77 AU around the Sun, in the main belt.",
+          "mass": "3.1×10⁻⁴ Earth. Familiar Ceres is 1.6×10⁻⁴.",
+          "radius": "About 590 km. Familiar mean radius is 470 km. About 1,180 km across.",
+          "air": "Effectively none. A thin exosphere. Sky is black.",
+          "surface": "Rock and ice. Gravity about 0.036 g, against a familiar 0.029 g. Bright salt spots still plausible.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "4.6 yr around the Sun.",
+          "eccen": "0.076",
+          "satellites": "None",
+          "distance": "2.77 AU"
+        },
+        "canon": {
+          "desc": "The large dwarf of the main belt. Rock and ice, round, and still not a planet.",
+          "orbit": "2.77 AU around the Sun.",
+          "mass": "3.1×10⁻⁴ Earth.",
+          "radius": "About 590 km.",
+          "air": "None that matters. The sky is black.",
+          "surface": "Rock-ice crust. Surface gravity about 0.036 g. Salt-bright patches on an otherwise dark ground.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "4.6 yr around the Sun.",
+          "eccen": "0.076",
+          "satellites": "None",
+          "distance": "2.77 AU"
+        }
+      }
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "a": 5.2,
+      "e": 0.049,
+      "period": 11.86,
+      "phase": 0.9,
+      "primary": "sun",
+      "disc": "#c4a27a",
+      "tag": {
+        "real": "Planet",
+        "canon": "Planet"
+      },
+      "summary": {
+        "real": "Familiar Jupiter. With Saturn, it forces the few-percent secular wobble in Enyo’s orbit. That wobble is not a breakup.",
+        "canon": "The great planet. With Saturn it slowly rocks Enyo’s year. The pair stays bound."
+      },
+      "history": {
+        "real": "Unchanged from our Jupiter. With Saturn, it drives the slow wobble in Enyo’s year. That wobble has not broken the binary.",
+        "canon": "The great planet. Its pull, with Saturn’s, rocks Enyo’s long year by a few percent. The pair at 19 AU stays bound."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Jupiter, mass and orbit unchanged.",
+          "canon": "The great planet. No ground, and a gravity well the outer war feels."
+        },
+        "factionsLine": "No one holds it. It only pulls on everyone else.",
+        "environment": {
+          "real": "Hydrogen and helium. Banded cloud, no surface.",
+          "canon": "Cream, white, and rust bands over a deep fluid interior."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing you can land for.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Matches our Jupiter in mass and orbit.",
+          "orbit": "5.20 AU around the Sun.",
+          "mass": "318 Earth.",
+          "radius": "69,900 km.",
+          "air": "Hydrogen and helium, trace methane and ammonia. Banded cream, white, and rust. No solid sky.",
+          "surface": "No solid surface. Cloud decks over metallic hydrogen.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "11.9 yr around the Sun.",
+          "eccen": "0.049",
+          "satellites": "Io 422,000 km · Europa 671,000 km · Ganymede 1,070,000 km · Callisto 1,883,000 km. Lesser moons not listed.",
+          "distance": "5.20 AU"
+        },
+        "canon": {
+          "desc": "The largest planet. Its weather is the cloud bands.",
+          "orbit": "5.20 AU around the Sun.",
+          "mass": "318 Earth.",
+          "radius": "69,900 km.",
+          "air": "Hydrogen and helium. Bands of cream, white, and rust.",
+          "surface": "No ground. Cloud over a deep fluid interior.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "11.9 yr around the Sun.",
+          "eccen": "0.049",
+          "satellites": "Io 422,000 km · Europa 671,000 km · Ganymede 1,070,000 km · Callisto 1,883,000 km.",
+          "distance": "5.20 AU"
+        }
+      }
+    },
+    {
+      "id": "saturn",
+      "name": "Saturn",
+      "a": 9.58,
+      "e": 0.056,
+      "period": 29.45,
+      "phase": 3.5,
+      "primary": "sun",
+      "disc": "#e2d2a4",
+      "tag": {
+        "real": "Planet",
+        "canon": "Planet"
+      },
+      "summary": {
+        "real": "Familiar Saturn, rings included. Pairs with Jupiter on the outer secular cycle.",
+        "canon": "The ringed planet, outward of Jupiter. Pale and massive."
+      },
+      "history": {
+        "real": "Unchanged, rings included. The other half of the Jupiter–Saturn forcing on the outer system.",
+        "canon": "The ringed giant. It has shared the outer cycle with Jupiter for the life of the system."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Saturn, rings included.",
+          "canon": "The ringed giant outward of Jupiter."
+        },
+        "factionsLine": "Empty. The rings are not a position.",
+        "environment": {
+          "real": "Hydrogen and helium, pale gold, rings of ice.",
+          "canon": "Pale gold cloud and an ice ring. No ground."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing you can land for.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Matches our Saturn.",
+          "orbit": "9.58 AU around the Sun.",
+          "mass": "95 Earth.",
+          "radius": "58,200 km, not counting the rings.",
+          "air": "Hydrogen and helium. Pale gold bands. The rings are ice, not air.",
+          "surface": "No solid surface.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "29.5 yr around the Sun.",
+          "eccen": "0.056",
+          "satellites": "Rings inside about 140,000 km. Titan, Rhea, Enceladus, and Iapetus are charted. Lesser moons are not.",
+          "distance": "9.58 AU"
+        },
+        "canon": {
+          "desc": "Ringed giant. Second of the two worlds that rock the outer orbits.",
+          "orbit": "9.58 AU around the Sun.",
+          "mass": "95 Earth.",
+          "radius": "58,200 km. Rings extra.",
+          "air": "Hydrogen and helium. Pale gold cloud bands.",
+          "surface": "No ground.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "29.5 yr around the Sun.",
+          "eccen": "0.056",
+          "satellites": "Rings within about 140,000 km. Titan, Rhea, Enceladus, and Iapetus.",
+          "distance": "9.58 AU"
+        }
+      }
+    },
+    {
+      "id": "enyo",
+      "name": "Enyo",
+      "a": 19.2,
+      "e": 0.047,
+      "period": 84.01,
+      "phase": 1.7,
+      "primary": "sun",
+      "disc": "#3ecfc4",
+      "tag": {
+        "real": "Planet · Uranus slot",
+        "canon": "Planet · binary"
+      },
+      "summary": {
+        "real": "A captured ice-giant core parked on Uranus’s orbit. 0.9 Earth masses, iron-heavy, with Mars as a companion. Our Uranus is not in this system.",
+        "canon": "Outer ice world at 19.2 AU, partner to Mars. Iron-heavy, strongly magnetic, and cold except where the old capture heat still leaks."
+      },
+      "history": {
+        "real": "Not Uranus. A stripped ice-giant core was captured onto that orbit and is still cooling. Mars came with it. Mars’s old moons struck both surfaces, and that heat is part of why anything lives here. People have kept a presence for more than thirty years. The two worlds are not locked.",
+        "canon": "Captured while it was still hot. The high mountains slumped into the blob continents. Mars’s moons struck, and the spray seeded the chemistry that became the purple seas and the fungus-plants. No native people. Offworlders have lived on the warm belt for more than thirty years. Mars is the companion, and neither face is locked."
+      },
+      "brief": {
+        "line": {
+          "real": "A captured iron core on Uranus’s orbit, with Mars beside it.",
+          "canon": "A cold iron world at 19 AU, with Mars for a companion."
+        },
+        "factionsLine": "No native state. The warm-belt towns hire mercs.",
+        "environment": {
+          "real": "1.4 atmospheres, cyan sky, methane segregated aloft. Equator near freezing, ice everywhere else.",
+          "canon": "Deep cyan sky. Nitrogen and oxygen low down, methane in a cold band above, hydrogen higher still. The equator is the only belt that is merely cold. Past it, frozen waste. Purple seas, yellow-orange fungus-plants."
+        },
+        "military": {
+          "factions": "Warm-belt towns, unaligned. Merc companies on rotation. No native polity.",
+          "civpop": "Small, and only on the warm belt. No census.",
+          "cities": "Three harbors: Meridian, Low Ridge, and Candle. None is a capital.",
+          "produces": "Lithium salts, sulfur, and water ice. The methane is not cargo.",
+          "needs": "Food people can eat, medicine, parts, ammunition, and filters. Local life is not a ration.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "Merc companies, company-scale, on the warm belt."
+            },
+            {
+              "category": "Armor",
+              "detail": "A few cold-rated vehicles. Not a regiment."
+            },
+            {
+              "category": "Air",
+              "detail": "Dropships. They do not loiter in the methane band."
+            },
+            {
+              "category": "Space",
+              "detail": "The ride in. Entry across the methane band is a short fireball."
+            },
+            {
+              "category": "Militia",
+              "detail": "Town watches. Small arms."
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Not Uranus. A stripped ice-giant core on that orbit, reheated by capture and still cooling. Mars was captured with it.",
+          "orbit": "19.2 AU around the Sun. Mars orbits Enyo, not the Sun.",
+          "mass": "0.9 Earth.",
+          "radius": "About 5,680 km.",
+          "air": "1.4 atm. About 58% nitrogen, 25% oxygen, 9.5% hydrogen–helium held high, 4% methane partly segregated under that, 2% nobles, 1% carbon dioxide, trace water. Sky is deep cyan. Red light is suppressed harder than on Earth. Our air has none of this methane column.",
+          "surface": "Equator near freezing where core heat and the greenhouse overlap, roughly −30 to 0 °C. Frozen past that. Purple anthocyanin seas. Yellow-orange fungus-plants. A mixing layer aloft can flash if a ship punches it.",
+          "biomes": "Equatorial cold-wet belt, purple seas, fungus-plant stands, frozen wastes off the equator. Native animals are dog-sized armored gliders. No sapient native life.",
+          "pop": "Occupied for 30+ years. No native sapients. No census.",
+          "facilities": "Surface habitation. No named capital on this chart. Rockets treat the methane interface as a burn layer.",
+          "period": "84 yr around the Sun. Mutual period with Mars is 4.6 yr.",
+          "eccen": "0.047 around the Sun.",
+          "satellites": "Mars, 0.04 AU (about 6.0 million km). Not tidally locked. Separation is ~0.2 of the pair’s Hill radius and ~200× outside the Roche limit.",
+          "distance": "19.2 AU"
+        },
+        "canon": {
+          "desc": "Captured core of an ice giant, still warm in the deep interior, with a magnetic field about 4.8 times Terra’s. Mars is its companion.",
+          "orbit": "19.2 AU around the Sun.",
+          "mass": "0.9 Earth.",
+          "radius": "About 5,680 km.",
+          "air": "1.4 atm. Lower air is nitrogen with about 25% oxygen. Methane sits near 4% and condenses in a cold band so it does not charge the weather layer. Hydrogen and helium float above that. About 1% carbon dioxide, nobles, and a little water. The sky is deep cyan to blue-green. The Sun looks pale and slightly green when it is low.",
+          "surface": "Equator is the warm band, near freezing, Cascadia-cold down to slush where heat leaks. Everywhere else is frozen waste. Continents are old mountain ridges slumped into blobs. Seas are deep purple. Plants are yellow-orange and fungus-like. Biochemistry runs on lithium and sulfur chains and does not match Terra’s enzymes.",
+          "biomes": "Equatorial cold coast and purple sea, fungus-plant canopy, frozen highlands, ice past the warm belt. Dog-sized plated gliders. No sapient life.",
+          "pop": "People have lived here more than thirty years. Natives are not people. No census.",
+          "facilities": "Habitation on the warm belt. Minor next to Terra’s cities. Entry across the methane band is a short fireball, then clear air.",
+          "period": "84 yr around the Sun. 4.6 yr around the Mars barycenter.",
+          "eccen": "0.047",
+          "satellites": "Mars at 0.04 AU. Neither body is locked. From the ground Mars is 3.9 arcminutes across.",
+          "distance": "19.2 AU"
+        }
+      }
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "a": 0.04,
+      "e": 0.03,
+      "period": 4.6,
+      "phase": 0.6,
+      "primary": "enyo",
+      "disc": "#d06a45",
+      "tag": {
+        "real": "Planet · with Enyo",
+        "canon": "Planet · with Enyo"
+      },
+      "summary": {
+        "real": "Not at 1.5 AU. It orbits Enyo at 0.04 AU. Phobos and Deimos already hit and are gone. Our Mars still has both moons.",
+        "canon": "Enyo’s partner. A small rust world on a 4.6 year loop, eight times a Terra–Luna distance out."
+      },
+      "history": {
+        "real": "It does not orbit at 1.5 AU. It was captured with Enyo. Phobos and Deimos are already in the ground; our Mars still has both. A little of Enyo’s air stuck. The domes are real, and they are not a preferred posting.",
+        "canon": "The smaller half of the binary. Phobos and Deimos are in the crust. A share of Enyo’s atmosphere was caught and is still here, thin and cold. Domes sit on the dust. Most people would rather be on Enyo."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Mars, taken off 1.5 AU and set orbiting Enyo.",
+          "canon": "A rust world on a 4.6 year loop around Enyo."
+        },
+        "factionsLine": "Dome crews and a thin garrison. Nobody wants the posting.",
+        "environment": {
+          "real": "About 73 millibars, mostly carbon dioxide, with captured methane. Far thicker than our Mars, still lethal cold.",
+          "canon": "Pale tan sky, thin air, frozen ground. Ice sits in the equatorial caverns. Enyo hangs overhead."
+        },
+        "military": {
+          "factions": "Dome authority and a caretaker garrison. Overhead traffic answers to Enyo.",
+          "civpop": "Dome crews. Hundreds, not a population.",
+          "cities": "Two domes: Dock and Cavern. Neither is a city.",
+          "produces": "Cavern ice, and not much of it.",
+          "needs": "Air, food, heat, and parts, almost all of it from Enyo or Terra.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "Caretaker detachment."
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "Shuttles to Enyo."
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Familiar Mars mass and size, plus a little extra crust, moved from 1.52 AU onto Enyo. The impact spray of its old moons scarred both worlds and helped start Enyo’s chemistry.",
+          "orbit": "0.04 AU around Enyo. Heliocentric distance stays near 19.2 AU.",
+          "mass": "About 0.11 Earth.",
+          "radius": "3,390 km.",
+          "air": "About 73 mbar: 40 mbar carbon dioxide, 15 nitrogen, 8 hydrogen–helium, 10 methane captured from Enyo long ago. Sky is pale butterscotch with a faint cool cast. Thin next to Enyo, thick next to our 6 mbar Mars.",
+          "surface": "Cold, roughly −150 to −90 °C even with a little internal heat. Equatorial cavern ice. Dust. Enyo in the sky is 6.5 arcminutes across.",
+          "biomes": "Frozen desert and cave ice. No native biome worth the name.",
+          "pop": "Dome crews. Sparse.",
+          "facilities": "Some domes. Minor. Not a preferred posting.",
+          "period": "4.6 yr around Enyo. It shares Enyo’s 84 yr trip around the Sun.",
+          "eccen": "0.03 relative to Enyo.",
+          "satellites": "None. Phobos and Deimos struck the surface. Familiar distances were 9,400 km and 23,500 km.",
+          "distance": "19.2 AU, plus or minus the 0.04 AU loop."
+        },
+        "canon": {
+          "desc": "The smaller half of the binary. Its old moons are already in the crust. Some of Enyo’s air was caught here ages ago.",
+          "orbit": "0.04 AU around Enyo.",
+          "mass": "About 0.11 Earth.",
+          "radius": "3,390 km.",
+          "air": "About 73 mbar. Mostly carbon dioxide, then nitrogen, with hydrogen, helium, and methane taken from Enyo. Sky is pale tan, a little cooler at the horizon than a pure carbon-dioxide haze.",
+          "surface": "Frozen ground. Ice holds in equatorial caverns. Enyo hangs in the sky, 6.5 arcminutes wide, cyan at the limb.",
+          "biomes": "Cold desert. Cave ice. No native cover.",
+          "pop": "Whoever is on the domes. Few.",
+          "facilities": "Domes. Minor.",
+          "period": "4.6 yr around Enyo.",
+          "eccen": "0.03",
+          "satellites": "None",
+          "distance": "19.2 AU from the Sun, wobbling by 0.04 AU."
+        }
+      }
+    },
+    {
+      "id": "neptune",
+      "name": "Neptune",
+      "a": 30.07,
+      "e": 0.009,
+      "period": 164.8,
+      "phase": 4.2,
+      "primary": "sun",
+      "disc": "#6d8fd4",
+      "tag": {
+        "real": "Planet",
+        "canon": "Planet"
+      },
+      "summary": {
+        "real": "Familiar Neptune. The world that would have been inward of it, Uranus, is Enyo instead.",
+        "canon": "The last planet. Pluto lies farther out and is not a planet. Triton still runs the wrong way."
+      },
+      "history": {
+        "real": "Unchanged from our Neptune. The planet that should sit inward of it is not there. That mass is Enyo.",
+        "canon": "The last planet. Triton still runs retrograde. Pluto is farther, and it is not a planet."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Neptune. The inward neighbor is Enyo, not Uranus.",
+          "canon": "The last planet. Deep blue and alone on its orbit."
+        },
+        "factionsLine": "No one is out here.",
+        "environment": {
+          "real": "Hydrogen, helium, and methane. No surface.",
+          "canon": "Deep blue gas. No ground."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing you can land for.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Matches our Neptune. The missing neighbor is the point: there is no Uranus.",
+          "orbit": "30.1 AU around the Sun.",
+          "mass": "17 Earth.",
+          "radius": "24,600 km.",
+          "air": "Hydrogen, helium, and methane. Deep blue. No solid sky.",
+          "surface": "No solid surface.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "165 yr around the Sun.",
+          "eccen": "0.009",
+          "satellites": "Triton, 355,000 km, retrograde. Lesser moons not listed.",
+          "distance": "30.1 AU"
+        },
+        "canon": {
+          "desc": "Last of the planets. Pluto is beyond it and does not count as one.",
+          "orbit": "30.1 AU around the Sun.",
+          "mass": "17 Earth.",
+          "radius": "24,600 km.",
+          "air": "Hydrogen, helium, methane. Deep blue.",
+          "surface": "No ground.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "165 yr around the Sun.",
+          "eccen": "0.009",
+          "satellites": "Triton at 355,000 km.",
+          "distance": "30.1 AU"
+        }
+      }
+    },
+    {
+      "id": "luna",
+      "name": "Luna",
+      "a": 0.00257,
+      "e": 0.055,
+      "period": 0.0748,
+      "phase": 0.3,
+      "primary": "terra",
+      "disc": "#d9d3c7",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Moon, called Luna so “moon” can mean any satellite.",
+        "canon": "Terra’s moon. The word moon was retired when it stopped being specific."
+      },
+      "history": {
+        "real": "Same body as our Moon. The setting renames it Luna once humanity is past a single system.",
+        "canon": "It was just “the Moon” until other worlds had moons of their own. The rename stuck."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Moon, called Luna so “moon” can mean any satellite.",
+          "canon": "Terra’s moon. The word moon was retired when it stopped being specific."
+        },
+        "factionsLine": "A few bases. Not a front in the war.",
+        "environment": {
+          "real": "The familiar airless Moon: maria, highlands, and a black sky.",
+          "canon": "No air. Gray highlands, dark maria, and a black sky."
+        },
+        "military": {
+          "factions": "A few bases. Not a front in the war.",
+          "civpop": "Base crews. Not a garrison.",
+          "cities": "None.",
+          "produces": "Nothing the war is short of.",
+          "needs": "Air, food, and parts from Terra.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "Base crews. Not a garrison."
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Moon, called Luna so “moon” can mean any satellite.",
+          "orbit": "0.00257 AU around Terra.",
+          "mass": "0.012 Earth",
+          "radius": "1,737 km",
+          "air": "The familiar airless Moon: maria, highlands, and a black sky.",
+          "surface": "The familiar airless Moon: maria, highlands, and a black sky.",
+          "biomes": "None.",
+          "pop": "Base crews. Not a garrison.",
+          "facilities": "Base crews. Not a garrison.",
+          "period": "0.0748 yr around Terra.",
+          "eccen": "0.055",
+          "satellites": "None",
+          "distance": "1.00 AU, riding Terra"
+        },
+        "canon": {
+          "desc": "Terra’s moon. The word moon was retired when it stopped being specific.",
+          "orbit": "0.00257 AU around Terra.",
+          "mass": "0.012 Terra",
+          "radius": "1,737 km",
+          "air": "No air. Gray highlands, dark maria, and a black sky.",
+          "surface": "No air. Gray highlands, dark maria, and a black sky.",
+          "biomes": "None.",
+          "pop": "Base crews. Not a garrison.",
+          "facilities": "Base crews. Not a garrison.",
+          "period": "0.0748 yr around Terra.",
+          "eccen": "0.055",
+          "satellites": "None",
+          "distance": "1.00 AU, riding Terra"
+        }
+      }
+    },
+    {
+      "id": "io",
+      "name": "Io",
+      "a": 0.00282,
+      "e": 0.004,
+      "period": 0.00484,
+      "phase": 0.2,
+      "primary": "jupiter",
+      "disc": "#e6c36a",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "The familiar Io: sulfur, volcanoes, and a killing radiation belt.",
+        "canon": "Jupiter’s innermost large moon, and a volcano that never stops."
+      },
+      "history": {
+        "real": "Unchanged from our Io. Charted because it is the violent one, not because anyone lives there.",
+        "canon": "Tidal flexing from Jupiter keeps the interior molten. Nobody has settled it."
+      },
+      "brief": {
+        "line": {
+          "real": "The familiar Io: sulfur, volcanoes, and a killing radiation belt.",
+          "canon": "Jupiter’s innermost large moon, and a volcano that never stops."
+        },
+        "factionsLine": "Empty. The radiation owns it.",
+        "environment": {
+          "real": "Sulfur dioxide frost, active volcanoes, and Jupiter’s radiation belt.",
+          "canon": "Sulfur plains, live volcanoes, almost no air, and radiation you do not walk in."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Sulfur, if anyone were willing to load it.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "The familiar Io: sulfur, volcanoes, and a killing radiation belt.",
+          "orbit": "0.00282 AU around Jupiter.",
+          "mass": "0.015 Earth",
+          "radius": "1,822 km",
+          "air": "Sulfur dioxide frost, active volcanoes, and Jupiter’s radiation belt.",
+          "surface": "Sulfur dioxide frost, active volcanoes, and Jupiter’s radiation belt.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.00484 yr around Jupiter.",
+          "eccen": "0.004",
+          "satellites": "None",
+          "distance": "5.20 AU, riding Jupiter"
+        },
+        "canon": {
+          "desc": "Jupiter’s innermost large moon, and a volcano that never stops.",
+          "orbit": "0.00282 AU around Jupiter.",
+          "mass": "0.015 Terra",
+          "radius": "1,822 km",
+          "air": "Sulfur plains, live volcanoes, almost no air, and radiation you do not walk in.",
+          "surface": "Sulfur plains, live volcanoes, almost no air, and radiation you do not walk in.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.00484 yr around Jupiter.",
+          "eccen": "0.004",
+          "satellites": "None",
+          "distance": "5.20 AU, riding Jupiter"
+        }
+      }
+    },
+    {
+      "id": "europa",
+      "name": "Europa",
+      "a": 0.00449,
+      "e": 0.009,
+      "period": 0.00972,
+      "phase": 1.1,
+      "primary": "jupiter",
+      "disc": "#d5e4ef",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Europa: ice over a likely ocean, and a bad place to linger.",
+        "canon": "An ice shell over a dark ocean, deep in Jupiter’s radiation."
+      },
+      "history": {
+        "real": "Same moon as ours. No colony has been declared.",
+        "canon": "Surveyed, not settled. The ocean is the reason it stays on the chart."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Europa: ice over a likely ocean, and a bad place to linger.",
+          "canon": "An ice shell over a dark ocean, deep in Jupiter’s radiation."
+        },
+        "factionsLine": "No faction. Probes, not people.",
+        "environment": {
+          "real": "Water-ice crust, tenuous oxygen, radiation from Jupiter.",
+          "canon": "Bright ice, almost no air, and a hidden ocean under a shell kilometers thick."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing on the surface.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Europa: ice over a likely ocean, and a bad place to linger.",
+          "orbit": "0.00449 AU around Jupiter.",
+          "mass": "0.008 Earth",
+          "radius": "1,561 km",
+          "air": "Water-ice crust, tenuous oxygen, radiation from Jupiter.",
+          "surface": "Water-ice crust, tenuous oxygen, radiation from Jupiter.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.00972 yr around Jupiter.",
+          "eccen": "0.009",
+          "satellites": "None",
+          "distance": "5.20 AU, riding Jupiter"
+        },
+        "canon": {
+          "desc": "An ice shell over a dark ocean, deep in Jupiter’s radiation.",
+          "orbit": "0.00449 AU around Jupiter.",
+          "mass": "0.008 Terra",
+          "radius": "1,561 km",
+          "air": "Bright ice, almost no air, and a hidden ocean under a shell kilometers thick.",
+          "surface": "Bright ice, almost no air, and a hidden ocean under a shell kilometers thick.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.00972 yr around Jupiter.",
+          "eccen": "0.009",
+          "satellites": "None",
+          "distance": "5.20 AU, riding Jupiter"
+        }
+      }
+    },
+    {
+      "id": "ganymede",
+      "name": "Ganymede",
+      "a": 0.00716,
+      "e": 0.001,
+      "period": 0.0196,
+      "phase": 2.2,
+      "primary": "jupiter",
+      "disc": "#b9a48a",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Ganymede: the biggest moon, with its own magnetic field.",
+        "canon": "The largest moon in the system, bigger than Mercury, and still empty."
+      },
+      "history": {
+        "real": "Unchanged. Largest moon we know, and still not a settlement in this setting.",
+        "canon": "It has its own magnetic field and an underground ocean. That has not made it a city."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Ganymede: the biggest moon, with its own magnetic field.",
+          "canon": "The largest moon in the system, bigger than Mercury, and still empty."
+        },
+        "factionsLine": "Unclaimed. Too much radiation for a dock.",
+        "environment": {
+          "real": "Ice and rock, a thin oxygen exosphere, and an intrinsic magnetic field.",
+          "canon": "Dirty ice and older rock. A trace of oxygen. Not a sky you can use."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Water ice, in theory.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Ganymede: the biggest moon, with its own magnetic field.",
+          "orbit": "0.00716 AU around Jupiter.",
+          "mass": "0.025 Earth",
+          "radius": "2,634 km",
+          "air": "Ice and rock, a thin oxygen exosphere, and an intrinsic magnetic field.",
+          "surface": "Ice and rock, a thin oxygen exosphere, and an intrinsic magnetic field.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0196 yr around Jupiter.",
+          "eccen": "0.001",
+          "satellites": "None",
+          "distance": "5.20 AU, riding Jupiter"
+        },
+        "canon": {
+          "desc": "The largest moon in the system, bigger than Mercury, and still empty.",
+          "orbit": "0.00716 AU around Jupiter.",
+          "mass": "0.025 Terra",
+          "radius": "2,634 km",
+          "air": "Dirty ice and older rock. A trace of oxygen. Not a sky you can use.",
+          "surface": "Dirty ice and older rock. A trace of oxygen. Not a sky you can use.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0196 yr around Jupiter.",
+          "eccen": "0.001",
+          "satellites": "None",
+          "distance": "5.20 AU, riding Jupiter"
+        }
+      }
+    },
+    {
+      "id": "callisto",
+      "name": "Callisto",
+      "a": 0.0126,
+      "e": 0.007,
+      "period": 0.0457,
+      "phase": 3.4,
+      "primary": "jupiter",
+      "disc": "#8d7d6d",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Callisto: old, cratered, and outside the worst of the radiation.",
+        "canon": "The outermost large moon of Jupiter, and the only one quiet enough for a dock."
+      },
+      "history": {
+        "real": "Same body. The dock is the setting’s addition. The moon is not.",
+        "canon": "Left alone by the tides that cook Io. A caretaker dock sits here because the other three will not have one."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Callisto: old, cratered, and outside the worst of the radiation.",
+          "canon": "The outermost large moon of Jupiter, and the only one quiet enough for a dock."
+        },
+        "factionsLine": "A caretaker dock. No one is fighting for it.",
+        "environment": {
+          "real": "Ancient cratered surface, outside the main radiation belt.",
+          "canon": "Dark cratered ice. Thin carbon dioxide. The radiation here is merely bad, not instant."
+        },
+        "military": {
+          "factions": "A caretaker dock. No one is fighting for it.",
+          "civpop": "Dock crew.",
+          "cities": "None.",
+          "produces": "Ice, in small lots.",
+          "needs": "Food, parts, and a ride inward.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "Dock crew."
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Callisto: old, cratered, and outside the worst of the radiation.",
+          "orbit": "0.0126 AU around Jupiter.",
+          "mass": "0.018 Earth",
+          "radius": "2,410 km",
+          "air": "Ancient cratered surface, outside the main radiation belt.",
+          "surface": "Ancient cratered surface, outside the main radiation belt.",
+          "biomes": "None.",
+          "pop": "Dock crew.",
+          "facilities": "Dock crew.",
+          "period": "0.0457 yr around Jupiter.",
+          "eccen": "0.007",
+          "satellites": "None",
+          "distance": "5.20 AU, riding Jupiter"
+        },
+        "canon": {
+          "desc": "The outermost large moon of Jupiter, and the only one quiet enough for a dock.",
+          "orbit": "0.0126 AU around Jupiter.",
+          "mass": "0.018 Terra",
+          "radius": "2,410 km",
+          "air": "Dark cratered ice. Thin carbon dioxide. The radiation here is merely bad, not instant.",
+          "surface": "Dark cratered ice. Thin carbon dioxide. The radiation here is merely bad, not instant.",
+          "biomes": "None.",
+          "pop": "Dock crew.",
+          "facilities": "Dock crew.",
+          "period": "0.0457 yr around Jupiter.",
+          "eccen": "0.007",
+          "satellites": "None",
+          "distance": "5.20 AU, riding Jupiter"
+        }
+      }
+    },
+    {
+      "id": "enceladus",
+      "name": "Enceladus",
+      "a": 0.00159,
+      "e": 0.005,
+      "period": 0.00375,
+      "phase": 0.6,
+      "primary": "saturn",
+      "disc": "#e7eef2",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Enceladus: the plume moon, feeding Saturn’s E ring.",
+        "canon": "A small white moon that vents an ocean into Saturn’s orbit."
+      },
+      "history": {
+        "real": "Unchanged. Charted for the ocean, not for a garrison.",
+        "canon": "The plumes are why it is on the short list. Nobody lives on a moon this small."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Enceladus: the plume moon, feeding Saturn’s E ring.",
+          "canon": "A small white moon that vents an ocean into Saturn’s orbit."
+        },
+        "factionsLine": "Empty.",
+        "environment": {
+          "real": "Ice, tiger stripes, and a water plume. Effectively airless.",
+          "canon": "Bright ice, cracks at the south pole, and a plume of water. No air."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Water, sprayed into space.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Enceladus: the plume moon, feeding Saturn’s E ring.",
+          "orbit": "0.00159 AU around Saturn.",
+          "mass": "1.8×10⁻⁵ Earth",
+          "radius": "252 km",
+          "air": "Ice, tiger stripes, and a water plume. Effectively airless.",
+          "surface": "Ice, tiger stripes, and a water plume. Effectively airless.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.00375 yr around Saturn.",
+          "eccen": "0.005",
+          "satellites": "None",
+          "distance": "9.58 AU, riding Saturn"
+        },
+        "canon": {
+          "desc": "A small white moon that vents an ocean into Saturn’s orbit.",
+          "orbit": "0.00159 AU around Saturn.",
+          "mass": "1.8×10⁻⁵ Terra",
+          "radius": "252 km",
+          "air": "Bright ice, cracks at the south pole, and a plume of water. No air.",
+          "surface": "Bright ice, cracks at the south pole, and a plume of water. No air.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.00375 yr around Saturn.",
+          "eccen": "0.005",
+          "satellites": "None",
+          "distance": "9.58 AU, riding Saturn"
+        }
+      }
+    },
+    {
+      "id": "rhea",
+      "name": "Rhea",
+      "a": 0.00352,
+      "e": 0.001,
+      "period": 0.0124,
+      "phase": 1.5,
+      "primary": "saturn",
+      "disc": "#c5c1b8",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Rhea: icy, cratered, and second only to Titan among Saturn’s moons.",
+        "canon": "Saturn’s second-largest moon. Ice, craters, and nothing else."
+      },
+      "history": {
+        "real": "Unchanged. Included because it is the large one that is not Titan.",
+        "canon": "It has been a landmark on the chart and not a destination."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Rhea: icy, cratered, and second only to Titan among Saturn’s moons.",
+          "canon": "Saturn’s second-largest moon. Ice, craters, and nothing else."
+        },
+        "factionsLine": "Empty.",
+        "environment": {
+          "real": "Icy and cratered, with a trace exosphere.",
+          "canon": "Water ice and craters. No useful air."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing worth a landing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Rhea: icy, cratered, and second only to Titan among Saturn’s moons.",
+          "orbit": "0.00352 AU around Saturn.",
+          "mass": "3.9×10⁻⁴ Earth",
+          "radius": "764 km",
+          "air": "Icy and cratered, with a trace exosphere.",
+          "surface": "Icy and cratered, with a trace exosphere.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0124 yr around Saturn.",
+          "eccen": "0.001",
+          "satellites": "None",
+          "distance": "9.58 AU, riding Saturn"
+        },
+        "canon": {
+          "desc": "Saturn’s second-largest moon. Ice, craters, and nothing else.",
+          "orbit": "0.00352 AU around Saturn.",
+          "mass": "3.9×10⁻⁴ Terra",
+          "radius": "764 km",
+          "air": "Water ice and craters. No useful air.",
+          "surface": "Water ice and craters. No useful air.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0124 yr around Saturn.",
+          "eccen": "0.001",
+          "satellites": "None",
+          "distance": "9.58 AU, riding Saturn"
+        }
+      }
+    },
+    {
+      "id": "titan",
+      "name": "Titan",
+      "a": 0.00817,
+      "e": 0.029,
+      "period": 0.0437,
+      "phase": 2.6,
+      "primary": "saturn",
+      "disc": "#e0b15a",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Titan: nitrogen air, methane weather, and a surface pressure higher than Terra’s.",
+        "canon": "A cold moon with a thick orange sky and lakes of methane."
+      },
+      "history": {
+        "real": "Same Titan. Thick atmosphere, not a settlement.",
+        "canon": "The only moon with weather. The air is real and the cold is worse. No city."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Titan: nitrogen air, methane weather, and a surface pressure higher than Terra’s.",
+          "canon": "A cold moon with a thick orange sky and lakes of methane."
+        },
+        "factionsLine": "Unoccupied. The air does not make it a posting.",
+        "environment": {
+          "real": "About 1.5 bar of nitrogen, methane and ethane lakes, surface near −180 °C.",
+          "canon": "Orange haze, nitrogen air thicker than Terra’s, and methane rain. Far too cold to stand in."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Methane and nitrogen, if a ship could lift them.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Titan: nitrogen air, methane weather, and a surface pressure higher than Terra’s.",
+          "orbit": "0.00817 AU around Saturn.",
+          "mass": "0.023 Earth",
+          "radius": "2,575 km",
+          "air": "About 1.5 bar of nitrogen, methane and ethane lakes, surface near −180 °C.",
+          "surface": "About 1.5 bar of nitrogen, methane and ethane lakes, surface near −180 °C.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0437 yr around Saturn.",
+          "eccen": "0.029",
+          "satellites": "None",
+          "distance": "9.58 AU, riding Saturn"
+        },
+        "canon": {
+          "desc": "A cold moon with a thick orange sky and lakes of methane.",
+          "orbit": "0.00817 AU around Saturn.",
+          "mass": "0.023 Terra",
+          "radius": "2,575 km",
+          "air": "Orange haze, nitrogen air thicker than Terra’s, and methane rain. Far too cold to stand in.",
+          "surface": "Orange haze, nitrogen air thicker than Terra’s, and methane rain. Far too cold to stand in.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0437 yr around Saturn.",
+          "eccen": "0.029",
+          "satellites": "None",
+          "distance": "9.58 AU, riding Saturn"
+        }
+      }
+    },
+    {
+      "id": "iapetus",
+      "name": "Iapetus",
+      "a": 0.0238,
+      "e": 0.029,
+      "period": 0.217,
+      "phase": 4.1,
+      "primary": "saturn",
+      "disc": "#9a8f86",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Iapetus: the yin-yang moon, far outside the rings.",
+        "canon": "A distant two-tone moon, one face dark and one face ice."
+      },
+      "history": {
+        "real": "Unchanged. On the list because you can tell it from the others at a glance.",
+        "canon": "Far enough from Saturn to be its own mark on the chart. Still empty."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Iapetus: the yin-yang moon, far outside the rings.",
+          "canon": "A distant two-tone moon, one face dark and one face ice."
+        },
+        "factionsLine": "Empty.",
+        "environment": {
+          "real": "Dark leading face, bright trailing face, equatorial ridge. Airless.",
+          "canon": "One hemisphere sooty, the other bright ice. A ridge runs the equator. No air."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Iapetus: the yin-yang moon, far outside the rings.",
+          "orbit": "0.0238 AU around Saturn.",
+          "mass": "3.0×10⁻⁴ Earth",
+          "radius": "735 km",
+          "air": "Dark leading face, bright trailing face, equatorial ridge. Airless.",
+          "surface": "Dark leading face, bright trailing face, equatorial ridge. Airless.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.217 yr around Saturn.",
+          "eccen": "0.029",
+          "satellites": "None",
+          "distance": "9.58 AU, riding Saturn"
+        },
+        "canon": {
+          "desc": "A distant two-tone moon, one face dark and one face ice.",
+          "orbit": "0.0238 AU around Saturn.",
+          "mass": "3.0×10⁻⁴ Terra",
+          "radius": "735 km",
+          "air": "One hemisphere sooty, the other bright ice. A ridge runs the equator. No air.",
+          "surface": "One hemisphere sooty, the other bright ice. A ridge runs the equator. No air.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.217 yr around Saturn.",
+          "eccen": "0.029",
+          "satellites": "None",
+          "distance": "9.58 AU, riding Saturn"
+        }
+      }
+    },
+    {
+      "id": "triton",
+      "name": "Triton",
+      "a": 0.00237,
+      "e": 0,
+      "period": 0.0161,
+      "phase": 0.9,
+      "primary": "neptune",
+      "disc": "#c5d0dc",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Triton: retrograde, captured, and geologically young.",
+        "canon": "Neptune’s large moon, running backward, with nitrogen geysers."
+      },
+      "history": {
+        "real": "Same captured moon. The retrograde path is unchanged.",
+        "canon": "Captured, not grown here. The backward orbit is the whole story, and it is unstable on a long enough clock."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Triton: retrograde, captured, and geologically young.",
+          "canon": "Neptune’s large moon, running backward, with nitrogen geysers."
+        },
+        "factionsLine": "No one is this far out.",
+        "environment": {
+          "real": "Coldest large moon we know. Retrograde orbit, nitrogen geysers.",
+          "canon": "Nitrogen ice, thin nitrogen air, and geysers. The orbit runs against Neptune’s spin."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Triton: retrograde, captured, and geologically young.",
+          "orbit": "0.00237 AU around Neptune.",
+          "mass": "0.0036 Earth",
+          "radius": "1,353 km",
+          "air": "Coldest large moon we know. Retrograde orbit, nitrogen geysers.",
+          "surface": "Coldest large moon we know. Retrograde orbit, nitrogen geysers.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0161 yr around Neptune.",
+          "eccen": "0",
+          "satellites": "None",
+          "distance": "30.1 AU, riding Neptune"
+        },
+        "canon": {
+          "desc": "Neptune’s large moon, running backward, with nitrogen geysers.",
+          "orbit": "0.00237 AU around Neptune.",
+          "mass": "0.0036 Terra",
+          "radius": "1,353 km",
+          "air": "Nitrogen ice, thin nitrogen air, and geysers. The orbit runs against Neptune’s spin.",
+          "surface": "Nitrogen ice, thin nitrogen air, and geysers. The orbit runs against Neptune’s spin.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0161 yr around Neptune.",
+          "eccen": "0",
+          "satellites": "None",
+          "distance": "30.1 AU, riding Neptune"
+        }
+      }
+    },
+    {
+      "id": "pluto",
+      "name": "Pluto",
+      "a": 39.48,
+      "e": 0.249,
+      "period": 247.9,
+      "phase": 1.4,
+      "primary": "sun",
+      "disc": "#d2bfae",
+      "tag": {
+        "real": "Dwarf",
+        "canon": "Dwarf"
+      },
+      "summary": {
+        "real": "Our Pluto. Not a planet here either. Charon is large enough that the pair is a binary.",
+        "canon": "The ice dwarf at the edge, locked face to face with Charon."
+      },
+      "history": {
+        "real": "Same dwarf. Kept because the edge of the chart needed its binary, and because Enyo–Mars is the pair that is not locked.",
+        "canon": "It and Charon face each other and stay that way. The small moons ride outside that pair."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Pluto. Not a planet here either. Charon is large enough that the pair is a binary.",
+          "canon": "The ice dwarf at the edge, locked face to face with Charon."
+        },
+        "factionsLine": "Empty. Past the last planet.",
+        "environment": {
+          "real": "Nitrogen glaciers, a thin seasonal atmosphere, and the Tombaugh heart.",
+          "canon": "Nitrogen ice, a trace of nitrogen air that freezes and thaws, and a heart-shaped glacier."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Pluto. Not a planet here either. Charon is large enough that the pair is a binary.",
+          "orbit": "39.48 AU around the Sun.",
+          "mass": "0.0022 Earth",
+          "radius": "1,188 km",
+          "air": "Nitrogen glaciers, a thin seasonal atmosphere, and the Tombaugh heart.",
+          "surface": "Nitrogen glaciers, a thin seasonal atmosphere, and the Tombaugh heart.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "247.9 yr around the Sun.",
+          "eccen": "0.249",
+          "satellites": "Charon, Styx, Nix, Kerberos, Hydra.",
+          "distance": "39.5 AU"
+        },
+        "canon": {
+          "desc": "The ice dwarf at the edge, locked face to face with Charon.",
+          "orbit": "39.48 AU around the Sun.",
+          "mass": "0.0022 Terra",
+          "radius": "1,188 km",
+          "air": "Nitrogen ice, a trace of nitrogen air that freezes and thaws, and a heart-shaped glacier.",
+          "surface": "Nitrogen ice, a trace of nitrogen air that freezes and thaws, and a heart-shaped glacier.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "247.9 yr around the Sun.",
+          "eccen": "0.249",
+          "satellites": "Charon, Styx, Nix, Kerberos, Hydra.",
+          "distance": "39.5 AU"
+        }
+      }
+    },
+    {
+      "id": "charon",
+      "name": "Charon",
+      "a": 0.000131,
+      "e": 0,
+      "period": 0.0175,
+      "phase": 0.4,
+      "primary": "pluto",
+      "disc": "#b7b0a8",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Charon. Tidally locked to Pluto, unlike Enyo and Mars.",
+        "canon": "Pluto’s half-size partner. The two keep the same face toward each other."
+      },
+      "history": {
+        "real": "Same moon. The lock is the contrast the chart is keeping.",
+        "canon": "Locked to Pluto. This is the binary in the system that did lock. Enyo and Mars did not."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Charon. Tidally locked to Pluto, unlike Enyo and Mars.",
+          "canon": "Pluto’s half-size partner. The two keep the same face toward each other."
+        },
+        "factionsLine": "Empty.",
+        "environment": {
+          "real": "Icy, with a reddish polar cap. Airless.",
+          "canon": "Water ice and a dark polar cap. No air that matters."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Charon. Tidally locked to Pluto, unlike Enyo and Mars.",
+          "orbit": "0.000131 AU around Pluto.",
+          "mass": "2.5×10⁻⁴ Earth",
+          "radius": "606 km",
+          "air": "Icy, with a reddish polar cap. Airless.",
+          "surface": "Icy, with a reddish polar cap. Airless.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0175 yr around Pluto.",
+          "eccen": "0",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        },
+        "canon": {
+          "desc": "Pluto’s half-size partner. The two keep the same face toward each other.",
+          "orbit": "0.000131 AU around Pluto.",
+          "mass": "2.5×10⁻⁴ Terra",
+          "radius": "606 km",
+          "air": "Water ice and a dark polar cap. No air that matters.",
+          "surface": "Water ice and a dark polar cap. No air that matters.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0175 yr around Pluto.",
+          "eccen": "0",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        }
+      }
+    },
+    {
+      "id": "styx",
+      "name": "Styx",
+      "a": 0.000285,
+      "e": 0.006,
+      "period": 0.0552,
+      "phase": 1.2,
+      "primary": "pluto",
+      "disc": "#c4beb4",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Styx, just outside the Pluto–Charon pair.",
+        "canon": "The innermost of Pluto’s small moons."
+      },
+      "history": {
+        "real": "Same small moon.",
+        "canon": "Found late, and still only a mark on the chart."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Styx, just outside the Pluto–Charon pair.",
+          "canon": "The innermost of Pluto’s small moons."
+        },
+        "factionsLine": "Empty.",
+        "environment": {
+          "real": "A small irregular moon. Airless.",
+          "canon": "A small lump of ice. No air."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Styx, just outside the Pluto–Charon pair.",
+          "orbit": "0.000285 AU around Pluto.",
+          "mass": "Negligible",
+          "radius": "About 10 km",
+          "air": "A small irregular moon. Airless.",
+          "surface": "A small irregular moon. Airless.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0552 yr around Pluto.",
+          "eccen": "0.006",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        },
+        "canon": {
+          "desc": "The innermost of Pluto’s small moons.",
+          "orbit": "0.000285 AU around Pluto.",
+          "mass": "Negligible",
+          "radius": "About 10 km",
+          "air": "A small lump of ice. No air.",
+          "surface": "A small lump of ice. No air.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0552 yr around Pluto.",
+          "eccen": "0.006",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        }
+      }
+    },
+    {
+      "id": "nix",
+      "name": "Nix",
+      "a": 0.000326,
+      "e": 0.002,
+      "period": 0.068,
+      "phase": 2.1,
+      "primary": "pluto",
+      "disc": "#cfc6bc",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Nix. Irregular and fast-tumbling.",
+        "canon": "A small, bright, tumbling moon outside Charon."
+      },
+      "history": {
+        "real": "Unchanged.",
+        "canon": "One of the four small moons. No one has a use for it."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Nix. Irregular and fast-tumbling.",
+          "canon": "A small, bright, tumbling moon outside Charon."
+        },
+        "factionsLine": "Empty.",
+        "environment": {
+          "real": "Small, icy, chaotic rotation.",
+          "canon": "Ice. No air. It does not keep one face toward Pluto."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Nix. Irregular and fast-tumbling.",
+          "orbit": "0.000326 AU around Pluto.",
+          "mass": "Negligible",
+          "radius": "About 40 km",
+          "air": "Small, icy, chaotic rotation.",
+          "surface": "Small, icy, chaotic rotation.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.068 yr around Pluto.",
+          "eccen": "0.002",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        },
+        "canon": {
+          "desc": "A small, bright, tumbling moon outside Charon.",
+          "orbit": "0.000326 AU around Pluto.",
+          "mass": "Negligible",
+          "radius": "About 40 km",
+          "air": "Ice. No air. It does not keep one face toward Pluto.",
+          "surface": "Ice. No air. It does not keep one face toward Pluto.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.068 yr around Pluto.",
+          "eccen": "0.002",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        }
+      }
+    },
+    {
+      "id": "kerberos",
+      "name": "Kerberos",
+      "a": 0.000386,
+      "e": 0.003,
+      "period": 0.0881,
+      "phase": 2.8,
+      "primary": "pluto",
+      "disc": "#b5aea6",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Kerberos, fainter than Nix and Hydra.",
+        "canon": "A dark small moon between Nix and Hydra."
+      },
+      "history": {
+        "real": "Same minor moon.",
+        "canon": "On the chart so the Pluto family is complete. That is the whole entry."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Kerberos, fainter than Nix and Hydra.",
+          "canon": "A dark small moon between Nix and Hydra."
+        },
+        "factionsLine": "Empty.",
+        "environment": {
+          "real": "Small and dark. Airless.",
+          "canon": "A dark lump. No air."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Kerberos, fainter than Nix and Hydra.",
+          "orbit": "0.000386 AU around Pluto.",
+          "mass": "Negligible",
+          "radius": "About 19 km",
+          "air": "Small and dark. Airless.",
+          "surface": "Small and dark. Airless.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0881 yr around Pluto.",
+          "eccen": "0.003",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        },
+        "canon": {
+          "desc": "A dark small moon between Nix and Hydra.",
+          "orbit": "0.000386 AU around Pluto.",
+          "mass": "Negligible",
+          "radius": "About 19 km",
+          "air": "A dark lump. No air.",
+          "surface": "A dark lump. No air.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.0881 yr around Pluto.",
+          "eccen": "0.003",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        }
+      }
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra",
+      "a": 0.000433,
+      "e": 0.005,
+      "period": 0.105,
+      "phase": 3.6,
+      "primary": "pluto",
+      "disc": "#c8c0b6",
+      "tag": {
+        "real": "Moon",
+        "canon": "Moon"
+      },
+      "summary": {
+        "real": "Our Hydra, outermost of the small Pluto moons.",
+        "canon": "The outermost of Pluto’s small moons."
+      },
+      "history": {
+        "real": "Same outer small moon.",
+        "canon": "It marks the outside of Pluto’s system and then there is nothing charted."
+      },
+      "brief": {
+        "line": {
+          "real": "Our Hydra, outermost of the small Pluto moons.",
+          "canon": "The outermost of Pluto’s small moons."
+        },
+        "factionsLine": "Empty.",
+        "environment": {
+          "real": "Small, icy, irregular. Airless.",
+          "canon": "Ice, irregular, no air."
+        },
+        "military": {
+          "factions": "None.",
+          "civpop": "None.",
+          "cities": "None.",
+          "produces": "Nothing.",
+          "needs": "Not supplied.",
+          "troops": [
+            {
+              "category": "Infantry",
+              "detail": "None"
+            },
+            {
+              "category": "Armor",
+              "detail": "None"
+            },
+            {
+              "category": "Air",
+              "detail": "None"
+            },
+            {
+              "category": "Space",
+              "detail": "None"
+            },
+            {
+              "category": "Militia",
+              "detail": "None"
+            }
+          ]
+        }
+      },
+      "sheet": {
+        "real": {
+          "desc": "Our Hydra, outermost of the small Pluto moons.",
+          "orbit": "0.000433 AU around Pluto.",
+          "mass": "Negligible",
+          "radius": "About 40 km",
+          "air": "Small, icy, irregular. Airless.",
+          "surface": "Small, icy, irregular. Airless.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.105 yr around Pluto.",
+          "eccen": "0.005",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        },
+        "canon": {
+          "desc": "The outermost of Pluto’s small moons.",
+          "orbit": "0.000433 AU around Pluto.",
+          "mass": "Negligible",
+          "radius": "About 40 km",
+          "air": "Ice, irregular, no air.",
+          "surface": "Ice, irregular, no air.",
+          "biomes": "None.",
+          "pop": "None",
+          "facilities": "None",
+          "period": "0.105 yr around Pluto.",
+          "eccen": "0.005",
+          "satellites": "None",
+          "distance": "39.5 AU, riding Pluto"
+        }
+      }
+    }
+  ],
+  "ephemeris": [
+    {
+      "id": "venus",
+      "primary": "sun",
+      "source": "horizons",
+      "a": 0.72333059,
+      "e": 0.00673471,
+      "i": 3.39444864,
+      "node": 76.60286974,
+      "peri": 54.99164718,
+      "ma": 8.18912615,
+      "nDay": 1.6021359
+    },
+    {
+      "id": "terra",
+      "primary": "sun",
+      "source": "horizons",
+      "a": 0.9999989,
+      "e": 0.01666402,
+      "i": 0.00407703,
+      "node": 154.65163151,
+      "peri": 307.15886311,
+      "ma": 357.21044521,
+      "nDay": 0.98561078
+    },
+    {
+      "id": "ceres",
+      "primary": "sun",
+      "source": "horizons",
+      "a": 2.76667739,
+      "e": 0.07990617,
+      "i": 10.58609558,
+      "node": 80.24708155,
+      "peri": 73.06086088,
+      "ma": 318.58170639,
+      "nDay": 0.21417378
+    },
+    {
+      "id": "jupiter",
+      "primary": "sun",
+      "source": "horizons",
+      "a": 5.20355018,
+      "e": 0.04819444,
+      "i": 1.30344253,
+      "node": 100.51258184,
+      "peri": 273.78277357,
+      "ma": 119.39135577,
+      "nDay": 0.08307333
+    },
+    {
+      "id": "saturn",
+      "primary": "sun",
+      "source": "horizons",
+      "a": 9.53571698,
+      "e": 0.05519802,
+      "i": 2.48780357,
+      "node": 113.61682122,
+      "peri": 339.25542859,
+      "ma": 287.21430763,
+      "nDay": 0.0334762
+    },
+    {
+      "id": "enyo",
+      "primary": "sun",
+      "source": "horizons-uranus",
+      "a": 19.25694686,
+      "e": 0.04775423,
+      "i": 0.7735628,
+      "node": 74.0050865,
+      "peri": 92.88075366,
+      "ma": 262.17748971,
+      "nDay": 0.01166359
+    },
+    {
+      "id": "neptune",
+      "primary": "sun",
+      "source": "horizons",
+      "a": 30.04622259,
+      "e": 0.00931838,
+      "i": 1.77525693,
+      "node": 131.98903772,
+      "peri": 284.17945802,
+      "ma": 307.89295693,
+      "nDay": 0.00598454
+    },
+    {
+      "id": "pluto",
+      "primary": "sun",
+      "source": "horizons",
+      "a": 39.61070017,
+      "e": 0.24821681,
+      "i": 17.01584477,
+      "node": 110.19060131,
+      "peri": 114.79010632,
+      "ma": 53.36216628,
+      "nDay": 0.00395353
+    },
+    {
+      "id": "mars",
+      "primary": "enyo",
+      "source": "fiction",
+      "a": 0.04,
+      "e": 0.03,
+      "i": 0,
+      "node": 0,
+      "peri": 0,
+      "ma": 34.37746771,
+      "nDay": 0.21440816
+    },
+    {
+      "id": "luna",
+      "primary": "terra",
+      "source": "horizons",
+      "a": 0.0025387,
+      "e": 0.06661629,
+      "i": 5.16806738,
+      "node": 321.07396192,
+      "peri": 122.19355959,
+      "ma": 100.90192991,
+      "nDay": 13.43555129
+    },
+    {
+      "id": "io",
+      "primary": "jupiter",
+      "source": "horizons",
+      "a": 0.00282109,
+      "e": 0.00439919,
+      "i": 2.23365533,
+      "node": 338.32790027,
+      "peri": 329.49402484,
+      "ma": 293.23282063,
+      "nDay": 203.23521147
+    },
+    {
+      "id": "europa",
+      "primary": "jupiter",
+      "source": "horizons",
+      "a": 0.00448651,
+      "e": 0.00934577,
+      "i": 2.0548745,
+      "node": 326.29630334,
+      "peri": 168.05128515,
+      "ma": 323.87957451,
+      "nDay": 101.33418766
+    },
+    {
+      "id": "ganymede",
+      "primary": "jupiter",
+      "source": "horizons",
+      "a": 0.00715659,
+      "e": 0.00255879,
+      "i": 2.34473924,
+      "node": 339.02743497,
+      "peri": 354.64851622,
+      "ma": 323.08242031,
+      "nDay": 50.30039356
+    },
+    {
+      "id": "callisto",
+      "primary": "jupiter",
+      "source": "horizons",
+      "a": 0.01258678,
+      "e": 0.00737556,
+      "i": 1.95233219,
+      "node": 336.76820532,
+      "peri": 32.54016095,
+      "ma": 11.41233024,
+      "nDay": 21.56522476
+    },
+    {
+      "id": "enceladus",
+      "primary": "saturn",
+      "source": "horizons",
+      "a": 0.00159373,
+      "e": 0.00614042,
+      "i": 28.04548206,
+      "node": 169.54017257,
+      "peri": 230.04932272,
+      "ma": 19.7432954,
+      "nDay": 261.89260086
+    },
+    {
+      "id": "rhea",
+      "primary": "saturn",
+      "source": "horizons",
+      "a": 0.00352441,
+      "e": 0.00099738,
+      "i": 28.28214399,
+      "node": 169.9475094,
+      "peri": 195.38746664,
+      "ma": 80.15181568,
+      "nDay": 79.63768168
+    },
+    {
+      "id": "titan",
+      "primary": "saturn",
+      "source": "horizons",
+      "a": 0.00816807,
+      "e": 0.0287425,
+      "i": 27.7043485,
+      "node": 169.08128869,
+      "peri": 178.43680728,
+      "ma": 289.82868627,
+      "nDay": 22.57453127
+    },
+    {
+      "id": "iapetus",
+      "primary": "saturn",
+      "source": "horizons",
+      "a": 0.02382371,
+      "e": 0.0292697,
+      "i": 16.9692333,
+      "node": 138.85667258,
+      "peri": 231.06172338,
+      "ma": 313.89701059,
+      "nDay": 4.53140726
+    },
+    {
+      "id": "triton",
+      "primary": "neptune",
+      "source": "horizons",
+      "a": 0.00237147,
+      "e": 0.00013282,
+      "i": 129.12039593,
+      "node": 222.92453129,
+      "peri": 100.24233457,
+      "ma": 287.25470292,
+      "nDay": 61.25462722
+    },
+    {
+      "id": "charon",
+      "primary": "pluto",
+      "source": "horizons",
+      "a": 0.00013099,
+      "e": 0.00016113,
+      "i": 112.88776275,
+      "node": 227.39309384,
+      "peri": 172.38050289,
+      "ma": 71.6032893,
+      "nDay": 56.36254518
+    },
+    {
+      "id": "styx",
+      "primary": "pluto",
+      "source": "horizons-stable",
+      "a": 0.00029917,
+      "e": 0,
+      "i": 112.848732,
+      "node": 227.425785,
+      "peri": 231.880216,
+      "ma": 0,
+      "nDay": 17.855549
+    },
+    {
+      "id": "nix",
+      "primary": "pluto",
+      "source": "horizons-stable",
+      "a": 0.00031737,
+      "e": 0,
+      "i": 112.864009,
+      "node": 227.393335,
+      "peri": 8.45972,
+      "ma": 0,
+      "nDay": 14.494504
+    },
+    {
+      "id": "kerberos",
+      "primary": "pluto",
+      "source": "horizons-stable",
+      "a": 0.00037636,
+      "e": 0,
+      "i": 113.286607,
+      "node": 227.233808,
+      "peri": 118.190141,
+      "ma": 0,
+      "nDay": 11.187586
+    },
+    {
+      "id": "hydra",
+      "primary": "pluto",
+      "source": "horizons-stable",
+      "a": 0.00044059,
+      "e": 0,
+      "i": 112.642264,
+      "node": 227.521194,
+      "peri": 290.489968,
+      "ma": 0,
+      "nDay": 9.386917
+    }
+  ]
+}

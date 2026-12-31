@@ -38,6 +38,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  justify-content: safe center;
+  gap: 22px;
   padding: 22px 16px;
 }
 #bg {
@@ -124,6 +126,28 @@ body {
   vertical-align: 0;
 }
 
+
+.stack {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+a.btn.live {
+  cursor: pointer;
+  text-decoration: none;
+  border-color: var(--purple);
+  color: var(--ice);
+}
+a.btn.live .st { color: var(--red-soft); }
+a.btn.live:hover, a.btn.live:focus-visible {
+  border-color: var(--ice);
+  background: rgba(122, 0, 230, 0.28);
+}
+.links.rows { grid-template-columns: 1fr; }
 /* ---------- hero ---------- */
 .hero { text-align: center; margin-bottom: 20px; }
 h1 {
@@ -278,6 +302,7 @@ h1 {
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 
+<div class="stack">
 <main class="panel">
   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
   <div class="inner">
@@ -322,6 +347,24 @@ h1 {
     </footer>
   </div>
 </main>
+
+<section class="panel" aria-label="Hypersteel links">
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <div class="inner">
+    <div class="chrome">
+      <a class="brand" href="./" aria-label="trifractal_labs home">trifractal<b>_</b>labs</a>
+      <span class="tag">links // hypersteel</span>
+    </div>
+    <section class="section">
+      <h2 class="section-title"><span class="num">05</span> <span class="sep">//</span> Links</h2>
+      <div class="links rows">
+        <span class="btn" role="link" aria-disabled="true" title="Hypersteel wiki has no page"><span class="lbl">Hypersteel wiki</span><span class="st">[no link]</span></span>
+        <a class="btn live" href="./hypersteel-system.html"><span class="lbl">Solar system in Hypersteel</span><span class="st">[open map]</span></a>
+      </div>
+    </section>
+  </div>
+</section>
+</div>
 
 <script>
 (function () {
