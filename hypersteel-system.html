@@ -516,7 +516,7 @@ dd { margin: 0; }
     renderSide();
   });
 
-  fetch("./hypersteel-system.json")
+  fetch("./hypersteel-system.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("chart " + r.status); return r.json(); })
     .then(function (data) {
       cat = data;
