@@ -697,8 +697,8 @@
         "canon": "Outer ice world at 19.2 AU, partner to Mars. Iron-heavy, strongly magnetic, and cold except where the old capture heat still leaks."
       },
       "history": {
-        "real": "Not Uranus. A stripped ice-giant core was captured onto that orbit and is still cooling. Mars came with it. Mars’s old moons struck both surfaces, and that heat is part of why anything lives here. People have kept a presence for more than thirty years. The two worlds are not locked.",
-        "canon": "Captured while it was still hot. The high mountains slumped into the blob continents. Mars’s moons struck, and the spray seeded the chemistry that became the purple seas and the fungus-plants. No native people. Offworlders have lived on the warm belt for more than thirty years. Mars is the companion, and neither face is locked."
+        "real": "A stripped ice-giant core was captured onto this orbit. intensely magnetic core due to the energy of capture, which helps it retain it's thick atmosphere, and is the reason for constant aurorae shimmering in the upper atmosphere",
+        "canon": "Captured billions of years ago by mars. volcanic billions of years ago, leaving high mountains that slumped into the blob continents. Mars’s moons struck, and the spray seeded the chemistry that became the purple seas and the fungus-plants. No native people. Offworlders have lived on the warm belt for more than 75 years. Mars is the companion, and neither face is locked."
       },
       "brief": {
         "line": {
@@ -712,10 +712,10 @@
         },
         "military": {
           "factions": "Warm-belt towns, unaligned. Merc companies on rotation. No native polity.",
-          "civpop": "Small, and only on the warm belt. No census.",
+          "civpop": "400m human,50m ais (40m incorporeal), 5.3m catpeople",
           "cities": "Three harbors: Meridian, Low Ridge, and Candle. None is a capital.",
-          "produces": "Lithium salts, sulfur, and water ice. The methane is not cargo.",
-          "needs": "Food people can eat, medicine, parts, ammunition, and filters. Local life is not a ration.",
+          "produces": "chemical industry, biochemistry, metals, and things i have yet to write out ",
+          "needs": "Food people can eat, medicine, parts, ammunition, and filters. Local life is not edible, so humanity brought it's own",
           "troops": [
             {
               "category": "Infantry",
@@ -723,11 +723,11 @@
             },
             {
               "category": "Armor",
-              "detail": "A few cold-rated vehicles. Not a regiment."
+              "detail": "some"
             },
             {
               "category": "Air",
-              "detail": "Dropships. They do not loiter in the methane band."
+              "detail": "Dropships, who are careful to avoid the explosive methane upper layers of the atmosphere"
             },
             {
               "category": "Space",
@@ -742,7 +742,7 @@
       },
       "sheet": {
         "real": {
-          "desc": "Not Uranus. A stripped ice-giant core on that orbit, reheated by capture and still cooling. Mars was captured with it.",
+          "desc": "maybe Uranus. A stripped ice-giant core on that orbit, reheated by capture and still cooling. Mars was captured with it.",
           "orbit": "19.2 AU around the Sun. Mars orbits Enyo, not the Sun.",
           "mass": "0.9 Earth.",
           "radius": "About 5,680 km.",
