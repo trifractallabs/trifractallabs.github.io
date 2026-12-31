@@ -23,7 +23,7 @@
   "bodies": [
     {
       "id": "sun",
-      "name": "Sun",
+      "name": "sol",
       "a": 0,
       "e": 0,
       "period": 1,
@@ -35,22 +35,22 @@
         "canon": "Star"
       },
       "summary": {
-        "real": "The same star. Everything else on this chart is measured against it.",
+        "real": "The sun",
         "canon": "The star. Distances on every map are measured from here."
       },
       "history": {
-        "real": "Formed with the rest of the system about 4.6 billion years ago. This chart does not change it.",
-        "canon": "The star the maps are drawn from. The encyclopedia does not treat it as a destination."
+        "real": "Formed with the rest of the system about 4.6 billion years ago. ",
+        "canon": "the 4.6 billion year old yellow star at the center of our system"
       },
       "brief": {
         "line": {
           "real": "The same star as ours.",
-          "canon": "The star at the center of every map."
+          "canon": "the sun"
         },
         "factionsLine": "Nobody fights a star.",
         "environment": {
-          "real": "Plasma and a photosphere. There is no air and no ground.",
-          "canon": "Plasma and a photosphere. There is no air and no ground."
+          "real": "Plasma",
+          "canon": "Plasma"
         },
         "military": {
           "factions": "None.",
@@ -61,15 +61,15 @@
           "troops": [
             {
               "category": "Infantry",
-              "detail": "None"
+              "detail": "it's the sun."
             },
             {
               "category": "Armor",
-              "detail": "None"
+              "detail": "i don't know, like a probe or two"
             },
             {
               "category": "Air",
-              "detail": "None"
+              "detail": "hydrogen plasma precludes air units"
             },
             {
               "category": "Space",
@@ -77,38 +77,38 @@
             },
             {
               "category": "Militia",
-              "detail": "None"
+              "detail": "not applicable"
             }
           ]
         }
       },
       "sheet": {
         "real": {
-          "desc": "Solar-type star. Unchanged from the familiar Sun.",
+          "desc": " the familiar Sun.",
           "orbit": "Center of the system.",
           "mass": "1 solar mass.",
           "radius": "1 solar radius.",
-          "air": "Plasma. No sky.",
+          "air": "Plasma.",
           "surface": "Photosphere. Not a landing site.",
           "biomes": "None.",
           "pop": "None",
           "facilities": "None",
-          "period": "Does not orbit a primary in this chart.",
+          "period": "it's the center of the system.",
           "eccen": "—",
-          "satellites": "The planets and belts below. No Mercury.",
+          "satellites": "everything on this map!",
           "distance": "0"
         },
         "canon": {
-          "desc": "The star at the center of the charts.",
+          "desc": "it's the sun",
           "orbit": "Center of the system.",
           "mass": "1 solar mass.",
           "radius": "1 solar radius.",
           "air": "Plasma. No sky.",
-          "surface": "Photosphere. Not a landing site.",
-          "biomes": "None.",
-          "pop": "None",
-          "facilities": "None",
-          "period": "Does not orbit.",
+          "surface": "none applicable",
+          "biomes": "solar plasma",
+          "pop": "impossible",
+          "facilities": "impossible",
+          "period": "not applicable",
           "eccen": "—",
           "satellites": "The planets and both belts.",
           "distance": "0"
@@ -125,33 +125,33 @@
       "primary": "sun",
       "disc": "#9aa3a0",
       "tag": {
-        "real": "Belt · Mercury’s slot",
+        "real": "an asteroid belt where mercury would be. oddly enough, seems to be double the mass of mercury ",
         "canon": "Belt"
       },
       "summary": {
-        "real": "A dense asteroid belt where Mercury would be. Low mass. The missing planet was not noticed until decent telescopes.",
-        "canon": "The inner belt, between the Sun and Venus. There is no planet inside Venus."
+        "real": "i fucking hate mercury. that bitch is smithereens",
+        "canon": "A dense asteroid belt surrounding the sun, presumably because a planet broke up before forming"
       },
       "history": {
-        "real": "The orbit where Mercury would sit is a belt. The mass is low. Nobody marked it as a missing planet until telescopes were good enough to care.",
-        "canon": "No planet was ever charted inside Venus. A survey wrote that down and moved on to worlds with ground."
+        "real": "yuckers",
+        "canon": "in 1960, this asteroid belt was charted by telescope as several asteroids crossed in front of the sun"
       },
       "brief": {
         "line": {
           "real": "A rubble belt in the orbit where Mercury would be.",
-          "canon": "Rubble inside Venus, where a planet is not."
+          "canon": "asteroids and rocks in a belt extremely close to the sun"
         },
-        "factionsLine": "Prospectors and haulers. No flag worth a war.",
+        "factionsLine": "probes only. too much radiation and heat",
         "environment": {
           "real": "Vacuum, rock, and metal. No sky.",
           "canon": "Vacuum, rock, and metal. Ships only."
         },
         "military": {
-          "factions": "Independent claims. No garrison and no state.",
+          "factions": "exploratory claims",
           "civpop": "Crews. Nobody lives on a stone.",
           "cities": "None.",
-          "produces": "Metal, and the odd pocket of ice.",
-          "needs": "Fuel, food, and a haul back inward.",
+          "produces": "Metal, mostly exotic superheavy",
+          "needs": "Fuel, and a haul back inward.",
           "troops": [
             {
               "category": "Infantry",
@@ -171,16 +171,16 @@
             },
             {
               "category": "Militia",
-              "detail": "None"
+              "detail": "it's empty rocks"
             }
           ]
         }
       },
       "sheet": {
         "real": {
-          "desc": "Occupies the orbital slot of Mercury. Treated as low-mass markers, not a second planet.",
+          "desc": "Occupies the orbital slot of Mercury. ",
           "orbit": "About 0.3–0.5 AU, eccentric rubble.",
-          "mass": "Low. Not dynamically important.",
+          "mass": "Low..",
           "radius": "No single body.",
           "air": "Vacuum.",
           "surface": "Rock and metal fragments.",
@@ -193,7 +193,7 @@
           "distance": "0.3–0.5 AU"
         },
         "canon": {
-          "desc": "The inner belt. Surveyors found no planet here, wrote a short paper, and moved on.",
+          "desc": "The inner belt around the sun, relavent only for mining",
           "orbit": "0.3–0.5 AU.",
           "mass": "Low. Markers on the chart, not a world.",
           "radius": "No single body.",
@@ -204,7 +204,7 @@
           "facilities": "None",
           "period": "Roughly 0.2–0.4 yr, by stone.",
           "eccen": "Spread. Typical stones ~0.1.",
-          "satellites": "None",
+          "satellites": "lol",
           "distance": "0.3–0.5 AU"
         }
       }
@@ -224,11 +224,11 @@
       },
       "summary": {
         "real": "Familiar Venus. Same orbit, same crushing carbon-dioxide air. Inside the inner belt’s outer edge.",
-        "canon": "The second planet. A bright, clouded world on a nearly circular orbit."
+        "canon": "T A bright, clouded world on a nearly circular orbit."
       },
       "history": {
         "real": "The same Venus as ours. A runaway greenhouse, a carbon-dioxide sky, and no moons. Hypersteel does not rewrite it.",
-        "canon": "Clouded for as long as it has been watched. There is no settlement entry because there is nothing to settle."
+        "canon": "a cloudy and burning planet with a crushing carbon dioxide atmosphere"
       },
       "brief": {
         "line": {
@@ -277,7 +277,7 @@
           "mass": "0.82 Earth.",
           "radius": "6,052 km.",
           "air": "About 92 bar, almost all carbon dioxide. Sky is a yellow-white murk.",
-          "surface": "About 460 °C. Basalt plains, highlands, no liquid water.",
+          "surface": "About 460 °C. scorching Basalt plains, highlands, no liquid water.",
           "biomes": "None.",
           "pop": "None",
           "facilities": "None",
@@ -318,55 +318,55 @@
       },
       "summary": {
         "real": "Our Earth, renamed Terra so “earth” can mean any world you can stand on. Its moon is Luna.",
-        "canon": "Terra, third from the star and home of the campaign. “Earth” is no longer a name. It means a world you can put boots on."
+        "canon": "the birthplace of humanity...catgirls...sapient ai...and a lot of other types of life"
       },
       "history": {
         "real": "The familiar planet, then Lost 75. The plants went purple. Equatorial tree-coral grew on desal spines and is not cleared without opening the vault.",
-        "canon": "Home of the campaign. Lost 75 turned the flora purple and locked tree-coral onto the equator. People still live and fight in the temperate belts."
+        "canon": "there have been billions of words written about this planet, and far be it from the guide to adress it"
       },
       "brief": {
         "line": {
           "real": "Our Earth, called Terra so “earth” can mean any world you can stand on.",
-          "canon": "Terra, the inhabited world, and the war the campaign is about."
+          "canon": "the place where most everyting happens"
         },
-        "factionsLine": "Chinese and Japanese coalitions are fighting in the temperate belts, and merc companies hire to either side.",
+        "factionsLine": "98% of existing countries originate from this planet, and merc companies hire to any side.",
         "environment": {
           "real": "Familiar air and oceans. Purple flora since Lost 75, and tree-coral locked to the equator.",
-          "canon": "Blue sky, one atmosphere, oxygen near 19% by 2157. The equator is tree-coral. The temperate belts are where people live."
+          "canon": "Blue sky, one atmosphere, oxygen near 19% by 2157. The equator is tree-coral. The temperate belts are where people live if they don't live in a megastructure."
         },
         "military": {
           "factions": "Chinese coalition. Japanese coalition. Merc companies on contract, not a third state. The tree-coral is not a side.",
-          "civpop": "Inhabited. No census on this board.",
-          "cities": "Tokyo, Osaka, Shanghai, and Beijing are the nodes being watched.",
+          "civpop": "approxomately 12 billion humans, 12b ai(0.7b corporeal),0.9b catpeople, but civilian can switch to combatant depending on motivation or mobilization",
+          "cities": "TOO MANY TO COUNT! megacities at: Jakarta, Dhaka, Tokyo, New Delhi, Shanghai, Guangzhou, Cairo, Manila, Kolkata, Seoul, Karachi, Mumbai, São Paulo, Bangkok, Mexico City, Beijing, Lahore, Istanbul, Moscow, Ho Chi Minh City, Buenos Aires,Shenzhen, New York City,Texas Tricompat,Columbia,Offut,Minneapolos, Bengaluru, Lagos, Osaka, Los Angeles, Luanda, Chennai, Kinshasa, Bogotá, Lima, London, Hajipur,and dozens more. Millions of other smaller cities ",
           "produces": "Food, manufactured goods, ammunition, and ships.",
-          "needs": "Ammunition, fuel, and spare parts. Equatorial roads are closed by the coral.",
+          "needs": "everything you can think of, and more!",
           "troops": [
             {
               "category": "Infantry",
-              "detail": "Both coalitions, in strength, plus hired merc companies."
+              "detail": "select a city or country"
             },
             {
               "category": "Armor",
-              "detail": "Both coalitions. Conventional."
+              "detail": "select a city or country"
             },
             {
               "category": "Air",
-              "detail": "Both coalitions. The temperate belts are contested."
+              "detail": "select a city or country"
             },
             {
               "category": "Space",
-              "detail": "Lift exists. It is not a garrison."
+              "detail": "select a city,country,or space elevator"
             },
             {
               "category": "Militia",
-              "detail": "City defense on both sides."
+              "detail": "select a city or country"
             }
           ]
         }
       },
       "sheet": {
         "real": {
-          "desc": "The familiar planet, called Terra in-universe, plus the Lost 75 biosphere: purple plants, equatorial tree-coral on desal spines, sister ocean blooms.",
+          "desc": "The familiar planet, called Terra in-universe, plus additional biosphere: purple plants, equatorial tree-coral on desal spines, sister ocean blooms.",
           "orbit": "1.00 AU around the Sun.",
           "mass": "1 Terra, which is 1 Earth.",
           "radius": "6,371 km.",
@@ -381,7 +381,7 @@
           "distance": "1.00 AU"
         },
         "canon": {
-          "desc": "The inhabited world. After Lost 75 the plants are purple and the equator grows tree-coral that cannot be cleared without opening the vault.",
+          "desc": "the birthplace of all sapient life in our solar system",
           "orbit": "1.00 AU around the Sun.",
           "mass": "1 Terra. Every other mass on this chart is measured against it.",
           "radius": "6,371 km.",
@@ -412,18 +412,18 @@
       },
       "summary": {
         "real": "The familiar main-belt dwarf, doubled in mass and scaled up at the same density. Still not a planet. Jupiter does not care.",
-        "canon": "Largest body in the main belt. A rock-ice dwarf on a quiet 4.6 year orbit. The giants do not feel it."
+        "canon": "a dwarf planet found in a rocky asteroid belt, broken up by the gravity of jupiter"
       },
       "history": {
         "real": "The familiar dwarf, doubled in mass at the same density, so the radius grew by about a quarter. The orbit did not move. Jupiter still does not care.",
-        "canon": "The large rock-ice body of the main belt. It has been round, airless, and empty for as long as the chart has existed."
+        "canon": "The large rock-ice body of the main belt.round, airless, and empty. "
       },
       "brief": {
         "line": {
           "real": "Our Ceres, doubled in mass at the same density.",
           "canon": "The large rock-ice dwarf of the main belt."
         },
-        "factionsLine": "A caretaker dock. Nobody is fighting over it.",
+        "factionsLine": "the key docking point to the rest of the solar system",
         "environment": {
           "real": "Airless rock and ice. Gravity about 0.036 g, up from a familiar 0.029 g.",
           "canon": "Airless. Black sky, salt-bright patches, gravity about 0.036 g."
@@ -431,13 +431,13 @@
         "military": {
           "factions": "Dock authority. No contest.",
           "civpop": "A rotating crew. Not a civilian population.",
-          "cities": "None. One dock.",
-          "produces": "Water ice and nickel-iron, in small lots.",
+          "cities": "several docks, minimal human population.",
+          "produces": "Water ice and nickel-iron, as well as paladium in small lots.",
           "needs": "Food, parts, and fuel from inward.",
           "troops": [
             {
               "category": "Infantry",
-              "detail": "Caretaker detachment."
+              "detail": "private security forces"
             },
             {
               "category": "Armor",
@@ -449,11 +449,11 @@
             },
             {
               "category": "Space",
-              "detail": "The freighter that calls."
+              "detail": "independent security forces, and several non independent ones that claim to protect neutrality as a thin farce for territorial conditions"
             },
             {
               "category": "Militia",
-              "detail": "None"
+              "detail": "some"
             }
           ]
         }
@@ -475,7 +475,7 @@
           "distance": "2.77 AU"
         },
         "canon": {
-          "desc": "The large dwarf of the main belt. Rock and ice, round, and still not a planet.",
+          "desc": "The large dwarf of the main belt. Rock and ice, round, and still not a planet, thanks to jupiter",
           "orbit": "2.77 AU around the Sun.",
           "mass": "3.1×10⁻⁴ Earth.",
           "radius": "About 590 km.",
@@ -486,7 +486,7 @@
           "facilities": "None",
           "period": "4.6 yr around the Sun.",
           "eccen": "0.076",
-          "satellites": "None",
+          "satellites": "some pebbles perhaps",
           "distance": "2.77 AU"
         }
       }
@@ -505,12 +505,12 @@
         "canon": "Planet"
       },
       "summary": {
-        "real": "Familiar Jupiter. With Saturn, it forces the few-percent secular wobble in Enyo’s orbit. That wobble is not a breakup.",
-        "canon": "The great planet. With Saturn it slowly rocks Enyo’s year. The pair stays bound."
+        "real": "Familiar Jupiter",
+        "canon": "The largest gas giant in the solar system, host to many moons"
       },
       "history": {
         "real": "Unchanged from our Jupiter. With Saturn, it drives the slow wobble in Enyo’s year. That wobble has not broken the binary.",
-        "canon": "The great planet. Its pull, with Saturn’s, rocks Enyo’s long year by a few percent. The pair at 19 AU stays bound."
+        "canon": "The largest gas giant in the solar system, host to many moons, the most important ones discovered by galeleo, and only reached several hundred years later" 
       },
       "brief": {
         "line": {
@@ -526,8 +526,8 @@
           "factions": "None.",
           "civpop": "None.",
           "cities": "None.",
-          "produces": "Nothing you can land for.",
-          "needs": "Not supplied.",
+          "produces": "a really strong magnetic field",
+          "needs": "none",
           "troops": [
             {
               "category": "Infantry",
@@ -565,7 +565,7 @@
           "facilities": "None",
           "period": "11.9 yr around the Sun.",
           "eccen": "0.049",
-          "satellites": "Io 422,000 km · Europa 671,000 km · Ganymede 1,070,000 km · Callisto 1,883,000 km. Lesser moons not listed.",
+          "satellites": "Io 422,000 km · Europa 671,000 km · Ganymede 1,070,000 km · Callisto 1,883,000 km. Lesser moons not listed because only astronomers carea.",
           "distance": "5.20 AU"
         },
         "canon": {
@@ -603,7 +603,7 @@
         "canon": "The ringed planet, outward of Jupiter. Pale and massive."
       },
       "history": {
-        "real": "Unchanged, rings included. The other half of the Jupiter–Saturn forcing on the outer system.",
+        "real": "Unchanged, rings included. ",
         "canon": "The ringed giant. It has shared the outer cycle with Jupiter for the life of the system."
       },
       "brief": {
